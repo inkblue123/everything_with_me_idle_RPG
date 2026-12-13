@@ -353,6 +353,8 @@ buff 系统已从「三元组效果行 + 枚举白名单分派」改造为「**�
 -   **探索采集**（Explore_collection）：伐木 logging / 挖矿 mining / 采集 collect / 钓鱼 fishing / 潜水 diving / 考古 archaeology / 探索 exploration
 -   **原料处理**（Material_handling）：合成制造 SYN / 烹饪 COK / 锻造 forging / 镌刻 engrave / 炼丹 EXA / 草药浴 herbal_bath / 蒸馏 EGV / 炼金 alchemy / 仙丹 ACM
 
+**挖矿**另有独立的现状页：`docs/spec/mining.md`（机制、数值通道、洞内地图、复活与换目标规则）。
+
 **配方列表的产物提示窗**（2026-10-21 起）：烹饪菜品列表（`COK_CD_formula_value_div`）与合成制造的「制造」「配方筛选」两个列表（`SYN_MK_*` / `SYN_FM_*`）里，每条配方右侧的**产物文本**（`.formula_value_r`）都挂了物品详情提示窗：
 `Dom_function.js` 的 `add_formula_product_tooltip(product_div, formula_id)` 按配方造一个**白板产物对象**（不带调料等实例数据），直接用现成的 `formula_product` 提示类型（= `item`，与背包/商店同一套渲染）。
 产物不是物品（例如工作台升级）或数据缺失时**只打一条日志、不挂提示窗**。左侧的材料文本本轮**没有**加提示。
@@ -376,6 +378,8 @@ buff 系统已从「三元组效果行 + 枚举白名单分派」改造为「**�
 
 ## 7. 当前版本
 
-见 `everything_with_me_idle/Version.txt`（开发日志）。截至 2026.10.22 为 **V0.3.10**。
+见 `everything_with_me_idle/Version.txt`（开发日志）。截至 2026.11.24 为 **V0.3.11**（最后一条版本条目仍是 2026.10.22；10-23 的挖矿改动没有单独写版本条目）。
 
-**阶段状态**：烹饪系统已告一段落——配方侧（集齐材料自动解锁）与界面侧（空列表提示）闭环，剩余产出链（调料 / 干制品 / 工作台）已转为 `docs/roadmap.md` #3~#5，调味规则转 #6/#7；本阶段收尾记录见 `docs/archive/cooking_2026-10.md`。下一阶段方向：开发其他系统的内容。
+**阶段状态**：烹饪系统已告一段落——配方侧（集齐材料自动解锁）与界面侧（空列表提示）闭环，剩余产出链（调料 / 干制品 / 工作台）已转为 `docs/roadmap.md` #3~#5，调味规则转 #6/#7；本阶段收尾记录见 `docs/archive/cooking_2026-10.md`。
+
+**挖矿**（2026-10-23）：内容层完成大半——洞内地图（`backhill_cave`）、铁镐、界面的血量数字与伤害飘字、复活与换目标的统一状态机都已落地，现状见 `docs/spec/mining.md`；只剩挖矿经验（M3）与两处存量修复（M4），见 `docs/roadmap.md` #10。下一阶段方向：开发其他系统的内容。

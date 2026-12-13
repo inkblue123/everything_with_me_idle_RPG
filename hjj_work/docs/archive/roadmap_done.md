@@ -2,7 +2,7 @@
 
 > **📦 只读归档**：这里记的是**已经从 `docs/roadmap.md` 移出的已完事项**，用于回溯"当初为什么这么做、验收怎么算过"。
 > 现行待办只看 `docs/roadmap.md`；现状只看 `docs/SPEC.md`。
-> 最后核对代码：**2026-10-22**。
+> 最后核对代码：**2026-11-24**。
 
 ## 编号对照
 
@@ -50,3 +50,13 @@
 | 验证脚本 | 2026-10-22 | 新增 `_devtools/event_check/run_check.mjs`（50 条断言） | `_devtools/README.md`、`AGENTS.md` §7 |
 
 > 编号说明：本批实现后，roadmap 的 #9（铁匠铺事件）已完成移出，原 #10（支线刷新机制）改为 #9。
+
+## 2026-10-23：挖矿内容层（M1 / M2 / M5 / M6 / M7）
+
+| 条目 | 完成时间 | 验收结论 | 证据 |
+|---|---|---|---|
+| M1 洞内地图（`backhill_cave`） | 2026-10-23 | 洞内地图 3 个节点 + 2 个跨区按钮 + 3 条连线；洞内地点全部有地图条目；`check_map_data()` 无新增告警 | `js/Data/Map/map.js` 的 `init_backhill_cave_map()`；`docs/spec/mining.md` §8 |
+| M2 铁镐 `iron_pickaxe` | 2026-10-23 | 力量测试发真铁镐（不再发橡木占位）；挖矿伤害 3 → 6，走 `MIN_damage_add` **直接加算**通道，提示窗显示「挖矿伤害：+3」不带 `%` | `js/Data/Item/Equipment.js`、`js/Data/Text/Text_item/equipment.js`、`mini_event.js` 两处奖励；ADR-0002 |
+| M5 界面数值显示 | 2026-10-23 | 血条显示「当前 / 上限」；每次命中在矿石框内飘出伤害数字并淡出；停挖或矿石死亡后血量数字清空 | `mining.js` 的 `get_now_HP()` / `show_damage_number()`；`css/live_plan/Explore_collection/mining.css` |
+| M6 更换目标时进度条保留 | 2026-10-23 | 挖到一半按停止，复活进度条停在半途；再点开始从同一位置继续 | `docs/plan/mining.md` M6（后续被 M7 并入统一渲染） |
+| M7 复活规则统一 | 2026-10-23 | 换目标立刻进等待态、按钮置灰；暂停期间矿复活面板自动更新；离开再回来矿石状态（id / 等级 / 血量或等待进度）不变 | `docs/plan/mining.md` M7；`docs/spec/mining.md` §6 / §7 |

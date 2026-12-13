@@ -68,11 +68,13 @@
 - **验收标准**：去掉每帧调用后，状态型条件仍能在 flag 变化后及时完成支线；现有支线回归脚本全绿
 - **风险**：flag 写入点极多，直接回调容易形成反向依赖与递归，需要先定「通知时机 + 防重入」方案
 
-### 10. 挖矿系统内容层补完
-- **状态**：待办（计划已出，见 `docs/plan/mining.md`；机制已实现，只补内容）
-- **目标**：让挖矿从"能挖"变成"有内容"——洞内地图、铁镐、挖矿经验，并修掉两处存量问题
-- **范围**：`js/Data/Map/map.js`、`js/Data/Item/Equipment.js`、`js/Data/Text/Text_item/equipment.js`、`js/Data/Enum/Enum_skill_exp.js`、`js/Data/Skill/player_skill/Player_Passive_skill.js`、`js/Data/Game_event/mini_event.js`、`js/Dom/Live_plan/Explore_collection/mining.js`
-- **验收标准**：进洞后有地图节点与连线；力量测试发真铁镐（不再发橡木）；`mining_mastery` 每次挖出矿石 +1 经验且不产生属性变化；`live_plan_flag` 位序修正；界面空壳控件隐藏
-- **里程碑**：M1 地图 → M2 铁镐 → M3 经验 → M4 修复
+### 10. 挖矿内容层收尾：M3 经验 + M4 修复
+- **状态**：待办。M1 洞内地图 / M2 铁镐 / M5 界面数值 / M6 进度条 / M7 复活状态机已于 2026-10-23 完成（见 `docs/archive/roadmap_done.md`）
+- **目标**：把挖矿从"能挖、能看"补到"能升级"，并清掉两处存量坑
+- **M3 挖矿经验**：`Enum_skill_exp.js` 的 `exp_source_for_Leveling_Behavior` 加 `mining_times: 'mining_behavior'`；`mining.js` 的 `ore_live_mining()` 在矿石被挖掉时把 `mining_times = 1` 写进**同一个** `mining_behavior` 对象（不新增一次记录调用）；`Player_Passive_skill.js` 的 `mining_mastery` 加 `add_leveling_behavior('behavior', 'mining')` 与 `exp_source = 'mining_times'`
+- **M4 存量修复**：`mining.js` 的 `updata_player_data()` 里 `live_plan_flag[0]` → `[2]`；`Dom/Live_plan/Explore_collection/mining.js` 把"挖矿消耗品""辅助技能"两整行容器的 `display` 设为 `'none'`（保留 DOM 结构，不删元素）
+- **范围**：`js/Data/Enum/Enum_skill_exp.js`、`js/GameRun/live_plan/Explore_collection/mining.js`、`js/Data/Skill/player_skill/Player_Passive_skill.js`、`js/Dom/Live_plan/Explore_collection/mining.js`
+- **验收标准**：连挖 10 块矿石 `mining_mastery` 经验 +10、不因单次伤害高低飘，且**不产生任何属性变化**；升级走通用流程、存读档保留；位序修正后挖矿参数与伤害不受影响；挖矿界面不再出现两个常年 0% 的进度条与空下拉框
+- **前置**：`docs/plan/mining.md` 的 M3 / M4（设计细节与验收口径都在那里）；现状见 `docs/spec/mining.md`
 - **来源**：`docs/idea_index.md` C 区「挖矿系统」
 

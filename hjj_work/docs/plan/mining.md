@@ -1,6 +1,7 @@
 # 挖矿系统补完计划（2026-10-23）
 
 > 状态：**M1 / M2 / M5 / M6 / M7 已完成（2026-10-23）**，M3 经验 / M4 修复待办。
+> 现状（已落地的行为、接口与已知限制）见 [`docs/spec/mining.md`](../spec/mining.md)。
 > 整份计划实施完成后，本文件按 `AGENTS.md` §8 归档到 `docs/archive/`。
 > 术语见 [`docs/glossary.md`](../glossary.md)；两条不可逆取舍见 `docs/adr/0001`、`0002`。
 
