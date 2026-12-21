@@ -1,5 +1,9 @@
 # 已完成条目快照（roadmap 归档）
 
+- 2026-12-19 V2 锻造。冶炼、成品、工作环境和余热结算通过浏览器验证，见 `_devtools/forging_check/index.html`。
+
+- 2026-12-19 V2 村庄生活技能联动。9 条配方解锁、料理加成和工具穿脱通过验证，见 `_devtools/formula_check/auto_know_unlock_check.mjs` 和 `_devtools/dish_check/run_check.mjs` 的 `--v2` 用例。
+
 > **📦 只读归档**：这里记的是**已经从 `docs/roadmap.md` 移出的已完事项**，用于回溯"当初为什么这么做、验收怎么算过"。
 > 现行待办只看 `docs/roadmap.md`；现状只看 `docs/SPEC.md`。
 > 最后核对代码：**2026-11-24**。

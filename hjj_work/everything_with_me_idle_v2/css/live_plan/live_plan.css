@@ -1,0 +1,105 @@
+@import url('./Explore_collection/logging.css');
+@import url('./Explore_collection/fishing.css');
+@import url('./Explore_collection/collect.css');
+@import url('./Explore_collection/mining.css');
+@import url('./Explore_collection/diving.css');
+@import url('./Explore_collection/archaeology.css');
+@import url('./Explore_collection/exploration.css');
+@import url('./Material_handling/synthesis.css');
+@import url('./Material_handling/cooking.css');
+@import url('./Material_handling/forging.css');
+@import url('./Material_handling/elixir_alchemy.css');
+@import url('./Material_handling/herbal_bath.css');
+@import url('./Material_handling/engrave.css');
+@import url('./Material_handling/alchemy.css');
+
+/* 生活规划总界面 */
+#Live_plan {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    outline: 2px solid #797691;
+    user-select: none;
+    position: relative;
+    /*作为锁定遮罩的定位父元素*/
+}
+
+#Live_plan_value_div {
+    outline: 2px solid #797691;
+}
+
+/* 生活规划n个子界面的切换按钮的div */
+#Live_plan_switch_div {
+    height: 10%;
+    gap: 2px;
+}
+
+/* 容纳具体的探索采集原料处理内容的div */
+#Live_plan_value_div {
+    height: 90%;
+}
+
+#EC_scroll_box {
+    outline: 2px solid #797691;
+}
+
+#EC_classifica_div {
+    gap: 2px;
+}
+
+#MH_scroll_box {
+    outline: 2px solid #797691;
+}
+
+#MH_switch_div {
+    gap: 2px;
+}
+
+/* 探索采集-容纳全部内容的div */
+#EC_div {
+    gap: 2px;
+}
+
+/* 原料处理界面-容纳全部内容的div */
+#MH_div {
+    gap: 2px;
+}
+
+/* 掉落品的div */
+.drop_value {
+    width: 100%;
+    text-align: center;
+    outline: 2px solid #797691;
+}
+
+/* 未解锁任何生活技能时的填充页 */
+#lock_all_Live_plan_div {
+    width: 100%;
+    height: 100%;
+    /* 字体居中 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* 字体颜色 */
+    color: black;
+    /* 字体大小 */
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* 生活技能里统一格式的按钮 */
+.LP_button {
+    width: 100px;
+    height: 45px;
+}
+
+/* 生活技能中常用详情组件div */
+.Details_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    height: auto;
+    outline: 2px solid #797691;
+}

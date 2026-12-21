@@ -1,0 +1,422 @@
+/* 角色属性界面的样式 */
+#player_status {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+
+    /* 单列布局 */
+    gap: 2px;
+    user-select: none;
+}
+
+/* 角色状态n个子界面的切换按钮 */
+#player_status_switch_div {
+    height: 10%;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+}
+
+#player_status_value_div {
+    height: 90%;
+    outline: 2px solid #797691;
+}
+
+/* 角色状态界面的样式 */
+#PAB_div {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+}
+
+/* 展示角色血条的div的样式 */
+#bar_div {
+    display: flex;
+    height: 25%;
+    width: 100%;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    outline: 2px solid #797691;
+}
+
+/* 角色名：父元素 */
+#Player_name_div {
+    display: flex;
+    justify-content: center;
+    top: 5px;
+    height: 20px;
+}
+
+/* 角色名文本框 */
+#Player_name {
+    text-align: center;
+    width: 120px;
+    height: 20px;
+    border: 0px;
+    background-color: #797691;
+    color: white;
+    line-height: 1;
+    /*设置行间距为1，也就去掉了默认的行间距*/
+    font-size: 20px;
+}
+
+/* 血条组件：最大的父元素 */
+#HP_bar {
+    flex: 1;
+}
+
+/* 血条组件：血条外框的样式 */
+#HP_frame {
+    outline: 2px solid rgb(0, 0, 0);
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 血条组件：血条中央，长度随当前血量变化的色块 */
+#HP_current {
+    /* 原定颜色 */
+    /* background-color: rgb(255, 0, 0); */
+    /* 避免使用鲜艳颜色，减少上班被发现的概率 */
+    background-color: rgb(0, 0, 0);
+}
+
+/* 蓝条组件：最大的父元素 */
+#MP_bar {
+    flex: 1;
+}
+
+/* 蓝条组件：外框的样式 */
+#MP_frame {
+    outline: 2px solid rgb(0, 0, 0);
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 蓝条组件：血条中央，长度随当前血量变化的色块 */
+#MP_current {
+    /* background-color: rgb(15, 15, 255); */
+    background-color: rgb(0, 0, 0);
+}
+
+/* 精力条组件：最大的父元素 */
+#ENP_ui_div {
+    display: flex;
+    justify-content: space-evenly;
+    width: 100%;
+    height: 25px;
+}
+
+/* 精力条组件：左侧表示当前精力数值的div */
+#ENP_number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* 精力条组件：右侧容纳进度条的div */
+#ENP_bar {
+    position: relative;
+    /* 父元素需要设置相对定位 */
+    box-sizing: border-box;
+    border: 1px solid #000;
+    /* 内框 */
+    width: 75%;
+    height: 100%;
+}
+
+/* 精力条组件：表示深层精力进度，长度随当前血量变化的色块 */
+#deep_ENP_current {
+    /* 启动绝对定位 */
+    position: absolute;
+    /* 组件原定颜色 */
+    /* background-color: rgb(0, 204, 0); */
+    /* 将ui改成不太明显的颜色，降低上班时被发现的概率 */
+    background-color: rgba(0, 0, 0, 0.185);
+    height: 100%;
+    width: 100%;
+}
+
+/* 精力条组件：表示表层精力进度，长度随当前血量变化的色块 */
+#surface_ENP_current {
+    /* 启动绝对定位 */
+    position: absolute;
+    /* 组件原定颜色 */
+    /* background-color: rgba(51, 255, 51); */
+    /* 将ui改成不太明显的颜色，降低上班时被发现的概率 */
+    background-color: rgba(3, 1, 1, 0.712);
+    height: 70%;
+    width: 100%;
+    top: 15%;
+}
+
+/* 进度条组件：表示阈值的图案 */
+.threshold {
+    /* 启动绝对定位 */
+    position: absolute;
+    height: 100%;
+    width: 1%;
+    background-color: #000;
+    -webkit-clip-path: polygon(0 0, 100% 0, 60% 15%, 60% 85%, 100% 100%, 0 100%, 40% 85%, 40% 15%);
+    clip-path: polygon(0 0, 100% 0, 60% 15%, 60% 85%, 100% 100%, 0 100%, 40% 85%, 40% 15%);
+}
+
+/* 展示玩家属性、装备栏、buff栏的div的样式 */
+#player_status_div {
+    display: flex;
+    flex: 1;
+    height: 55%;
+    width: 100%;
+    align-items: center;
+    outline: 2px solid #797691;
+}
+
+/* 背包物品界面的样式 */
+#player_equipment {
+    display: flex;
+    flex-wrap: nowrap;
+    /* 防止换行 */
+}
+
+/* 属性展示表格父元素 */
+#attribute_show {
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+/* 战斗属性展示表格 */
+#combat_attribute_show {
+    display: grid;
+    width: 45%;
+    gap: 2px;
+}
+
+/* 玩家属性展示表格 */
+#Player_attribute_show {
+    display: grid;
+    width: 45%;
+    gap: 2px;
+}
+
+/* 装备栏的每一个套装备用列 */
+.EQP_column {
+    flex: 1;
+    height: 100%;
+    gap: 2px;
+}
+
+/* 装备栏列-左侧（武器/防具/副手） */
+.EQP_left_col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    outline: 2px solid #797691;
+}
+
+/* 装备栏列-右侧（饰品） */
+.EQP_right_col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    outline: 2px solid #797691;
+}
+
+/* 一个装备栏父元素 */
+#equipment_show {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 装备栏中，容纳武器的div */
+.EQP_arms_div {
+    margin: auto;
+}
+
+/* 装备栏中，容纳防具的div */
+.EQP_Armor_div {
+    display: flex;
+    margin: auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+/* 装备栏中，容纳副手的div */
+.EQP_deputy_div {
+    margin: auto;
+}
+
+/* 防具装备展示单元格 */
+.EQP_show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 45px;
+    background-color: rgb(255, 255, 255);
+    font-size: 15px;
+    line-height: 1;
+    text-align: center;
+    outline: 2px solid #797691;
+}
+
+/* 手持的装备展示单元格 */
+.hand_EQP_show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 45px;
+    background-color: rgb(255, 255, 255);
+    font-size: 15px;
+    line-height: 1;
+    text-align: center;
+    outline: 2px solid #797691;
+}
+
+/* 属性展示单元格 */
+.state_show {
+    height: auto;
+    background-color: rgb(255, 255, 255);
+    font-size: 15px;
+    white-space: nowrap;
+    outline: 2px solid #797691;
+}
+
+#buff_show_scroll_box {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+}
+
+/* buff展示表格父元素 */
+#game_time_buff_show_div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 10px;
+    gap: 5px;
+    box-sizing: border-box;
+}
+
+#combat_round_buff_show_div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 10px;
+    gap: 5px;
+    box-sizing: border-box;
+}
+
+/* buff展示单元格 */
+.buff_show {
+    display: flex;
+    width: calc((100% - 20px) / 5);
+    height: auto;
+    min-height: 2em;
+    background-color: rgb(255, 255, 255);
+    font-size: 15px;
+    white-space: nowrap;
+    justify-content: center;
+    align-items: center;
+    outline: 2px solid #797691;
+}
+
+/* 容纳切换属性和装备栏按钮的div */
+#Player_attr_switch_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 20%;
+    gap: 2px;
+}
+
+/* 容纳切换到属性展示按钮的div */
+#PA_switch_div {
+    display: flex;
+    margin: auto;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    height: 100%;
+    outline: 2px solid #797691;
+}
+
+/* 选择装备栏的大div */
+#EQP_switch_div {
+    display: flex;
+    flex: 2;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    height: 100%;
+    outline: 2px solid #797691;
+}
+
+/* 装备栏选择单选框
+   尺寸规则。隐藏原生圆点、选中高亮等样式复用基类.radio_div，不再重复定义 */
+.radio_div.PA_switch_radio_div {
+    margin: auto;
+    width: auto;
+}
+
+/* 装备栏选择单选框，和圆点绑定的文本的尺寸 */
+.PA_switch_radio_div label {
+    width: 50px;
+    height: 50px;
+    font-size: 15px;
+    /* 让文本按照换行符换行，同时保留空格 */
+    white-space: pre-wrap;
+}
+
+#PSK_div {
+    gap: 2px;
+}
+
+#PSK_switch_sort_div {
+    display: flex;
+    flex-direction: column;
+    outline: 2px solid #797691;
+}
+
+#PSK_switch_div {
+    gap: 2px;
+}
+
+#PSK_switch_scroll_box {
+    flex: 1;
+}
+
+#PSK_sort_div {
+    height: auto;
+}
+
+#PSK_value_scroll_box {
+    outline: 2px solid #797691;
+}
+
+/* 容纳具体技能内容的div */
+#PSK_value_div {
+    display: grid;
+    gap: 1px;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* 玩家技能界面-右侧布局中具体的一个技能 */
+.PSK_value {
+    text-align: center;
+}

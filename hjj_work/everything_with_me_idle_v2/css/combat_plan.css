@@ -1,0 +1,164 @@
+/* 战斗规划总界面 */
+#Combat_plan {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 2px;
+    user-select: none;
+}
+
+/* 战斗规划n个子界面的切换按钮的div */
+#Combat_plan_switch_div {
+    height: 10%;
+    gap: 2px;
+}
+
+/* 容纳具体的背包物品、技能内容的div */
+#Combat_plan_value_div {
+    height: 90%;
+    outline: 2px solid #797691;
+}
+
+
+
+#BP_switch_sort_div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#BP_switch_scroll_box {
+    flex: 1;
+    outline: 2px solid #797691;
+}
+
+#BP_switch_div {
+    gap: 2px;
+}
+
+#BP_sort_div {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 2px;
+}
+
+#BP_value_scroll_box {
+    outline: 2px solid #797691;
+}
+
+/* 背包界面-容纳背包全部内容的div */
+#BP_div {
+    gap: 2px;
+}
+
+/* 背包界面-右侧容纳具体物品的div */
+#BP_value_div {
+    display: grid;
+    gap: 1px;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* 背包界面-右侧布局中具体的一个物品 */
+.BP_value {
+    /* 每行两个元素 */
+    width: 50%;
+    text-align: center;
+}
+
+/* 战斗规划界面-容纳战斗规划全部内容的div */
+#CBP_div {
+    gap: 2px;
+}
+
+/* 同 #BP_div 的说明：单div方案需配合 grid-template-rows: 1fr */
+/*
+#CBP_div {
+    gap: 2px;
+    grid-template-rows: 1fr;
+}
+*/
+
+#CBP_scroll_box {
+    outline: 2px solid #797691;
+}
+
+/* 战斗规划界面-主动技能规划部分-右侧展示主动技能的div */
+#ASP_value_div {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    gap: 2px;
+}
+
+#ARP_value_scroll_box {
+    outline: 2px solid #797691;
+}
+
+#AEP_value_scroll_box {
+    outline: 2px solid #797691;
+}
+
+/* 展示玩家所有主动技能的可产生滚动条的外窗口 */
+#active_scroll_box {
+    flex: 1;
+    outline: 2px solid #797691;
+}
+
+/* 展示玩家所有主动技能的用于撑出滚动条的内窗口 */
+#active_value_div {
+    display: grid;
+    gap: 1px;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* 主动技能规划界面内具体的一个技能 */
+.active_value {
+    /* 每行两个元素 */
+    width: 50%;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+/* 主动技能规划结果展示div */
+#active_show_div {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    height: 15%;
+    outline: 2px solid #797691;
+}
+
+/* 主动技能规划结果展示内具体的一个技能 */
+.active_show_value {
+    width: 25px;
+    height: 25px;
+    outline: 2px solid #797691;
+}
+
+/* 战斗规划界面，展示自动恢复规划具体内容的div */
+#ARP_value_div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    /* 自动换行 */
+    width: 100%;
+    height: 100%;
+}
+
+/* 战斗规划界面，展示自动撤离规划具体内容的div */
+#AEP_value_div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    /* 自动换行 */
+    width: 100%;
+    height: 100%;
+}

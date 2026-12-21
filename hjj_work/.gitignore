@@ -1,5 +1,5 @@
 # build / generated artifacts
-everything_with_me_idle/output/
+/output/
 **/node_modules/
 .npm-cache/
 

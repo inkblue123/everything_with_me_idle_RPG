@@ -1,0 +1,35 @@
+/* 两个制造页共用烹饪配方布局，仅燃料与工作环境页单独设置。 */
+#FRG_value_div {
+    outline: 2px solid #797691;
+}
+.FRG_heat {
+    text-align: center;
+    font-size: min(1em, 14px);
+    outline: 2px solid #797691;
+}
+.FRG_fuel_button {
+    width: 100%;
+    padding: 2px;
+    font-size: min(1em, 14px);
+    outline: 2px solid #797691;
+}
+.FRG_selected {
+    background-color: #3498db;
+    color: white;
+}
+.FRG_environment {
+    display: grid;
+    grid-template-rows: auto repeat(3, 1fr);
+    height: 100%;
+    gap: 2px;
+    overflow-y: auto;
+}
+.FRG_panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: pre-line;
+    text-align: center;
+    padding: 0.45em;
+    outline: 2px solid #797691;
+}

@@ -256,8 +256,8 @@ export class Mining_manage {
             return;
         }
 
+        //更新一遍当前地点的重要缓存数据
         if (is_Empty_Object(this.MIN_place_ores[this.now_place])) {
-            //更新一遍当前地点的重要缓存数据
             //没有当前地点的缓存，所以是第一次到达该地点，刷新一个矿石
             this.reborn_ore();
             //获取当前矿石信息，保存到地点缓存里
@@ -303,8 +303,7 @@ export class Mining_manage {
             //进入了可挖矿的界面，调整游戏状态到挖矿
             global.set_flag('GS_game_statu', 'mining');
         } else {
-            //新地点不能挖矿
-            //把界面更新成无挖矿目标
+            //新地点不能挖矿，把界面更新成无挖矿目标
             delete_mining_div('move_place');
             //调整挖矿状态
             this.updata_now_MIN_status('updata_super_game_div');
