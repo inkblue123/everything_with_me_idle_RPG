@@ -1,5 +1,4 @@
-import { make_formula_panel, get_next_quantity_num } from './formula_panel.js';
-import { addElement, addElement_botton, addElement_radio } from '../../../Function/Dom_function.js';
+import { addElement, addElement_botton, addElement_radio, addElement_select } from '../../../Function/Dom_function.js';
 import { get_dataset_value, set_dataset_value } from '../../../Function/Function.js';
 
 import { texts } from '../../../Data/Text/Text.js';
@@ -28,7 +27,69 @@ function make_cooking_div(COK_value_div) {
 }
 //烹饪第一个子界面，烹饪菜品（制造）界面
 function make_COK_CD_value_div(COK_CD_value_div) {
-    make_formula_panel(COK_CD_value_div, 'COK_CD', ['生命', '魔力', '精力'], '单份菜品添加调料', '制造');
+    //顶部配方标题
+    let COK_CD_formula_title_div = addElement(COK_CD_value_div, 'div', 'COK_CD_formula_title_div', 'COK_formula_title_div', '');
+    let COK_CD_formula_title_1 = addElement(COK_CD_formula_title_div, 'div', 'COK_CD_formula_title_1', 'COK_formula_title_1', '');
+    COK_CD_formula_title_1.innerHTML = '需求';
+    let COK_CD_formula_title_2 = addElement(COK_CD_formula_title_div, 'div', 'COK_CD_formula_title_2', 'COK_formula_title_2', '');
+    COK_CD_formula_title_2.innerHTML = '产出';
+    addElement(COK_CD_formula_title_div, 'div', 'COK_CD_formula_title_3', 'COK_formula_title_3', '');
+
+    //配方列表
+    let COK_CD_formula_scroll_box = addElement(COK_CD_value_div, 'div', 'COK_CD_formula_scroll_box', 'overflow_y_div COK_formula_scroll_box', '');
+    addElement(COK_CD_formula_scroll_box, 'div', 'COK_CD_formula_value_div', 'in_overflow_div', '');
+
+    //筛选和排序
+    let COK_CD_choice_div = addElement(COK_CD_value_div, 'div', 'COK_CD_choice_div', 'COK_choice_div', '');
+    let COK_CD_choice_title = addElement(COK_CD_choice_div, 'div', 'COK_CD_choice_title', 'COK_choice_title', '');
+    COK_CD_choice_title.innerHTML = '筛选';
+    let COK_CD_choice_make_flag_div = addElement(COK_CD_choice_div, 'div', 'COK_CD_choice_make_flag_div', 'COK_choice_make_flag_div', '');
+    addElement_botton(COK_CD_choice_make_flag_div, 'COK_CD_choice_no_make', 'COK_choice_make_flag_button', '', '☐当前可制造');
+    addElement_botton(COK_CD_choice_make_flag_div, 'COK_CD_choice_can_make', 'COK_choice_make_flag_button', 'none', '☑当前可制造');
+    let COK_CD_sort_type_div = addElement(COK_CD_choice_div, 'div', 'COK_CD_sort_type_div', 'COK_sort_type_div', '');
+    let COK_CD_sort_label = addElement(COK_CD_sort_type_div, 'div', 'COK_CD_sort_label', 'COK_sort_label', '');
+    COK_CD_sort_label.innerHTML = '按照';
+    addElement_select(COK_CD_sort_type_div, 'COK_CD_attr_select', 'COK_sort_select', 'COK_sort_select', '排序属性', '默认', '生命', '魔力', '精力');
+    addElement_select(COK_CD_sort_type_div, 'COK_CD_dir_select', 'COK_sort_select', 'COK_sort_select', '排序方向', '降序', '升序');
+    addElement_botton(COK_CD_sort_type_div, 'COK_CD_sort_button', 'COK_sort_button', '', '排序');
+
+    //未选择配方时的填充
+    let COK_CD_no_formula_div = addElement(COK_CD_value_div, 'div', 'COK_CD_no_formula_div', 'COK_no_formula_div', '');
+    COK_CD_no_formula_div.innerHTML = '未选择要制造的配方';
+
+    //配方详情
+    let COK_CD_formula_Details_div = addElement(COK_CD_value_div, 'div', 'COK_CD_formula_Details_div', 'COK_formula_Details_div', 'none');
+    let COK_CD_formula_Details_up_div = addElement(COK_CD_formula_Details_div, 'div', 'COK_CD_formula_Details_up_div', 'page_columns_111 formula_Details_up_div', '');
+
+    //材料需求
+    let COK_CD_FD_N_div = addElement(COK_CD_formula_Details_up_div, 'div', 'COK_CD_FD_N_div', 'COK_FD_N_div', '');
+    let COK_CD_FD_N_title_div = addElement(COK_CD_FD_N_div, 'div', 'COK_CD_FD_N_title_div', 'Details_div', '');
+    COK_CD_FD_N_title_div.innerHTML = '材料需求';
+    let COK_CD_FD_N_scroll_box = addElement(COK_CD_FD_N_div, 'div', 'COK_CD_FD_N_scroll_box', 'overflow_y_div COK_FD_N_scroll_box', '');
+    addElement(COK_CD_FD_N_scroll_box, 'div', 'COK_CD_FD_N_value_div', 'in_overflow_div formula_Details_list', '');
+
+    //添加调料
+    let COK_CD_FD_S_div = addElement(COK_CD_formula_Details_up_div, 'div', 'COK_CD_FD_S_div', 'COK_FD_S_div', '');
+    let COK_CD_FD_S_title_div = addElement(COK_CD_FD_S_div, 'div', 'COK_CD_FD_S_title_div', 'Details_div', '');
+    COK_CD_FD_S_title_div.innerHTML = '单份菜品添加调料';
+    addElement_botton(COK_CD_FD_S_div, 'COK_CD_FD_S_clear_button', 'COK_FD_S_clear_button', '', '清空');
+    let COK_CD_FD_S_scroll_box = addElement(COK_CD_FD_S_div, 'div', 'COK_CD_FD_S_scroll_box', 'overflow_y_div COK_FD_S_scroll_box', '');
+    addElement(COK_CD_FD_S_scroll_box, 'div', 'COK_CD_FD_S_value_div', 'in_overflow_div formula_Details_list', '');
+
+    //工作环境需求
+    let COK_CD_FD_E_div = addElement(COK_CD_formula_Details_up_div, 'div', 'COK_CD_FD_E_div', 'COK_FD_E_div', '');
+    let COK_CD_FD_E_title_div = addElement(COK_CD_FD_E_div, 'div', 'COK_CD_FD_E_title_div', 'Details_div', '');
+    COK_CD_FD_E_title_div.innerHTML = '工作环境需求';
+    addElement(COK_CD_FD_E_div, 'div', 'COK_CD_FD_E_value_div', 'COK_FD_E_value_div', '');
+
+    //批量制造和产物
+    let COK_CD_formula_Details_down_div = addElement(COK_CD_formula_Details_div, 'div', 'COK_CD_formula_Details_down_div', 'formula_Details_down_div', '');
+    let COK_CD_FD_P_title_div = addElement(COK_CD_formula_Details_down_div, 'div', 'COK_CD_FD_P_title_div', 'Details_div', '');
+    COK_CD_FD_P_title_div.innerHTML = '产物';
+    let COK_CD_FD_P_quantity_button = addElement_botton(COK_CD_formula_Details_down_div, 'COK_CD_FD_P_quantity_button', 'COK_FD_P_quantity_button', '', '批量制造选择<br>-> X1');
+    set_dataset_value(COK_CD_FD_P_quantity_button, 'quantity_num', 1);
+    addElement(COK_CD_formula_Details_down_div, 'div', 'COK_CD_FD_P_value_div', 'COK_FD_P_value_div', '');
+    addElement_botton(COK_CD_formula_Details_down_div, 'COK_CD_FD_P_make_button', 'COK_FD_P_make_button', '', '制造');
 }
 //烹饪第二个子界面，制作干制品界面
 function make_COK_MD_value_div(COK_MD_value_div) {}
@@ -155,7 +216,7 @@ function set_COK_CD_button(COK_value_div) {
     let COK_CD_quantity_button = COK_value_div.querySelector('#COK_CD_FD_P_quantity_button');
     COK_CD_quantity_button.addEventListener('click', function () {
         let now_quantity_num = get_dataset_value(this, 'quantity_num');
-        let next_quantity_num = get_next_quantity_num(now_quantity_num);
+        let next_quantity_num = get_COK_next_quantity_num(now_quantity_num);
         this.innerHTML = '批量制造选择<br>-> X' + next_quantity_num;
         set_dataset_value(this, 'quantity_num', next_quantity_num);
         let live_plan_manage = global.get_live_plan_manage();
@@ -225,5 +286,12 @@ function set_COK_MS_button(COK_value_div) {}
 function set_COK_DS_button(COK_value_div) {}
 //为烹饪第五个子界面，工作环境中的按钮添加交互逻辑
 function set_COK_EN_button(COK_value_div) {}
+
+//切换批量制造数量
+function get_COK_next_quantity_num(now_quantity_num) {
+    let quantities = [1, 5, 10, 50, 100, 500, 1000];
+    let index = quantities.indexOf(Number(now_quantity_num));
+    return quantities[(index + 1) % quantities.length];
+}
 
 export { make_cooking_div, set_cooking_button };

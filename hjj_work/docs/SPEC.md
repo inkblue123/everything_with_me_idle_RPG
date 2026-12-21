@@ -389,7 +389,7 @@ buff 系统已从「三元组效果行 + 枚举白名单分派」改造为「**�
 
 ### V2 锻造
 
-冶炼和锻造成品共用烹饪的配方面板（`Dom/Live_plan/Material_handling/formula_panel.js`）。进入时无选中项，点击配方后在调料栏位置选择燃料。支持按燃料需求、产量、可制份数排序。批量按钮左键按烹饪档位循环，锻造页右键取最大份数。
+锻造的静态布局和按键绑定集中在 `Dom/Live_plan/Material_handling/forging.js`，由 `make_forging_div` 和 `set_forging_button` 分别调用各子界面的构建与绑定函数。冶炼和锻造成品沿用烹饪的配方窗口样式。进入时无选中项，点击配方后在调料栏位置选择燃料。支持按燃料需求、产量、可制份数排序。批量按钮左键按烹饪档位循环，锻造页右键取最大份数。
 
 `Live_plan_manage.forging_manage` 负责按地点管理熔炉和铁匠工作台（暂均为 1 级），子功能沿用 FRG_SO / FRG_FF / FRG_EN。测试时用“逐渐解锁生活技能”打开锻造。3 个初始项目见 `Data/Formula/Formula_Forging.js`。
 
