@@ -16,8 +16,8 @@ import { Exploration_manage } from './Explore_collection/exploration.js';
 import { Synthesis_manage } from './Material_handling/synthesis/synthesis.js';
 import { Cooking_manage } from './Material_handling/cooking/cooking.js';
 import { Forging_manage } from './Material_handling/forging.js';
-import { Elixir_alchemy_manage } from './Material_handling/elixir_alchemy.js';
-import { Herbal_bath_manage } from './Material_handling/herbal_bath.js';
+import { Elixir_alchemy_manage } from './Material_handling/elixir_alchemy/elixir_alchemy.js';
+import { Herbal_bath_manage } from './Material_handling/herbal_bath/herbal_bath.js';
 import { Engrave_manage } from './Material_handling/engrave.js';
 import { Alchemy_manage } from './Material_handling/alchemy.js';
 

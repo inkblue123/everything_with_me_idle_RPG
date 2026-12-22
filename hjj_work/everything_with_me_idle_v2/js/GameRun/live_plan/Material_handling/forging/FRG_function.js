@@ -1,15 +1,15 @@
-import { player } from '../../../Player/Player.js';
-import { items } from '../../../Data/Item/Item.js';
-import { formulas } from '../../../Data/Formula/Formula.js';
-import { texts } from '../../../Data/Text/Text.js';
-import { enums } from '../../../Data/Enum/Enum.js';
-import { addElement, addElement_botton, add_show_Tooltip } from '../../../Function/Dom_function.js';
-import { get_item_obj, set_dataset_value } from '../../../Function/Function.js';
-import { updata_formula_UI_placeholder } from '../../../Function/Updata_func.js';
+import { player } from '../../../../Player/Player.js';
+import { items } from '../../../../Data/Item/Item.js';
+import { formulas } from '../../../../Data/Formula/Formula.js';
+import { texts } from '../../../../Data/Text/Text.js';
+import { enums } from '../../../../Data/Enum/Enum.js';
+import { addElement, addElement_botton, add_show_Tooltip } from '../../../../Function/Dom_function.js';
+import { get_item_obj, set_dataset_value } from '../../../../Function/Function.js';
+import { updata_formula_UI_placeholder } from '../../../../Function/Updata_func.js';
 import {
     add_formula_row, get_COK_formula_switch_type, init_COK_formula_Details_div, delete_COK_formula_Details_div,
     updata_COK_formula_Material_div, updata_COK_formula_WorkBench_div, updata_COK_formula_Product_div, updata_COK_make_button,
-} from './cooking/COK_function.js';
+} from '../cooking/COK_function.js';
 
 function get_FRG_rows(manage) {
     let choice = get_COK_formula_switch_type(manage.now_FRG_min);

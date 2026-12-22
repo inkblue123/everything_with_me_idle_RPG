@@ -1,8 +1,8 @@
-import { items } from '../../../Data/Item/Item.js';
-import { formulas } from '../../../Data/Formula/Formula.js';
-import { texts } from '../../../Data/Text/Text.js';
-import { player } from '../../../Player/Player.js';
-import { global } from '../../global_manage.js';
+import { items } from '../../../../Data/Item/Item.js';
+import { formulas } from '../../../../Data/Formula/Formula.js';
+import { texts } from '../../../../Data/Text/Text.js';
+import { player } from '../../../../Player/Player.js';
+import { global } from '../../../global_manage.js';
 import { updata_FRG_div, updata_FRG_heat } from './FRG_function.js';
 
 //与烹饪一样，点击制作时立即结算。熔炉归地点所有，两种操作共用余热。
