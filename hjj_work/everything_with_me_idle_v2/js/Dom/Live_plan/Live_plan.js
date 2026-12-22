@@ -174,10 +174,12 @@ function make_Material_handling_div(MH_div) {
         var FRG_radio_div = addElement(MH_switch_div, 'div', 'FRG_radio_div', 'radio_div switch_radio_div_1');
         addElement_radio(FRG_radio_div, 'FRG_button', 'MH_switch', 'FRG_button', '锻造');
         var FRG_droptable = addElement(MH_switch_div, 'div', 'FRG_droptable', 'dropdown_table');
-        var FRG_SO_radio_div = addElement(FRG_droptable, 'div', 'FRG_SO_radio_div', 'radio_div switch_radio_div_2');
-        addElement_radio(FRG_SO_radio_div, 'FRG_SO', 'FRG_switch', 'FRG_SO', '冶炼矿锭');
         var FRG_FF_radio_div = addElement(FRG_droptable, 'div', 'FRG_FF_radio_div', 'radio_div switch_radio_div_2');
         addElement_radio(FRG_FF_radio_div, 'FRG_FF', 'FRG_switch', 'FRG_FF', '锻造成品');
+        var FRG_FL_radio_div = addElement(FRG_droptable, 'div', 'FRG_FL_radio_div', 'radio_div switch_radio_div_2');
+        addElement_radio(FRG_FL_radio_div, 'FRG_FL', 'FRG_switch', 'FRG_FL', '配方筛选');
+        var FRG_FD_radio_div = addElement(FRG_droptable, 'div', 'FRG_FD_radio_div', 'radio_div switch_radio_div_2');
+        addElement_radio(FRG_FD_radio_div, 'FRG_FD', 'FRG_switch', 'FRG_FD', '锻炉燃料详情');
         var FRG_EN_radio_div = addElement(FRG_droptable, 'div', 'FRG_EN_radio_div', 'radio_div switch_radio_div_2');
         addElement_radio(FRG_EN_radio_div, 'FRG_EN', 'FRG_switch', 'FRG_EN', '工作环境详情');
 

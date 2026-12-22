@@ -1,6 +1,7 @@
 # 已完成条目快照（roadmap 归档）
 
-- 2026-12-19 V2 锻造。冶炼、成品、工作环境和余热结算通过浏览器验证，见 `_devtools/forging_check/index.html`。
+- 2026-12-19 V2 画面字号设置。四种窗口尺寸均通过字号加减、上下限、推荐和读档验证，见 `_devtools/font_check/index.html`。
+- 2026-12-19 V2 锻造。独立样式、成品列表、配方筛选、工作环境、自动选料及锻炉自然损耗通过浏览器验证，见 `_devtools/forging_check/index.html`。
 
 - 2026-12-19 V2 村庄生活技能联动。9 条配方解锁、料理加成和工具穿脱通过验证，见 `_devtools/formula_check/auto_know_unlock_check.mjs` 和 `_devtools/dish_check/run_check.mjs` 的 `--v2` 用例。
 

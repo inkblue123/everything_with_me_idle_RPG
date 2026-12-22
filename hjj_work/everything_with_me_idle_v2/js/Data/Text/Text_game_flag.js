@@ -8,6 +8,10 @@ function game_option_text(texts) {
     add_text_object(texts, id);
     texts[id].option_name_default = '游戏设置';
     texts[id].option_name_super = '我想到了！';
+    id = 'OP_picture_FontSize';
+    add_text_object(texts, id);
+    texts[id].option_name_default = '字体大小';
+    texts[id].option_name_super = '我希望的字号';
     id = 'OP_game_FPS';
     add_text_object(texts, id);
     texts[id].option_name_default = '游戏帧率';

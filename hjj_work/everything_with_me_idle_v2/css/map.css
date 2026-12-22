@@ -42,7 +42,7 @@
     position: absolute;
     width: 100px;
     height: 60px;
-    font-size: 12px;
+    font-size: 0.75rem;
     /* 灰色背景 */
 }
 
@@ -51,7 +51,7 @@
     position: absolute;
     width: 20px;
     height: 20px;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 20px;
     text-align: center;
     /* pointer-events: none; */

@@ -91,7 +91,8 @@ function init_item_type(enums) {
         spray_gun_bullet: 122, //喷枪弹药
         throwable: 123, //可投掷弹药
         magic_core_bullet: 130, //法术核心弹药
-        bait: 140, //鱼饵
+        fuel: 140, //燃料
+        bait: 141, //鱼饵
         treasure_chest: 150, //宝箱
         ordinary_coin: 160, //钱币
         book: 170, //书
@@ -100,7 +101,6 @@ function init_item_type(enums) {
         ordinary_wood: 201, //凡木
         spirit_wood: 202, //灵木
         woodchip: 203, //凡木
-        fuel: 204, //燃料
         spirit_grass: 210, //灵草
         ordinary_mushroom: 220, //普通蘑菇
         rare_mushroom: 221, //稀有蘑菇

@@ -1,35 +1,754 @@
-/* 两个制造页共用烹饪配方布局，仅燃料与工作环境页单独设置。 */
+/* 锻造总界面 */
 #FRG_value_div {
+    user-select: none;
     outline: 2px solid #797691;
 }
-.FRG_heat {
-    text-align: center;
-    font-size: min(1em, 14px);
-    outline: 2px solid #797691;
-}
-.FRG_fuel_button {
+
+/* 锻造每个子界面 */
+.FRG_son_div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     width: 100%;
-    padding: 2px;
-    font-size: min(1em, 14px);
-    outline: 2px solid #797691;
-}
-.FRG_selected {
-    background-color: #3498db;
-    color: white;
-}
-.FRG_environment {
-    display: grid;
-    grid-template-rows: auto repeat(3, 1fr);
     height: 100%;
     gap: 2px;
-    overflow-y: auto;
 }
-.FRG_panel {
+
+/* 顶部配方标题 */
+.FRG_formula_title_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex: 0 0 10%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+/* 顶部配方标题-左 */
+.FRG_formula_title_1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60%;
+    height: 100%;
+    outline: 2px solid #797691;
+}
+
+/* 顶部配方标题-中 */
+.FRG_formula_title_2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40%;
+    height: 100%;
+}
+
+/* 顶部配方标题-右 */
+.FRG_formula_title_3 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 14px;
+    height: 100%;
+}
+
+/* 容纳所有配方内容div */
+.FRG_formula_scroll_box {
+    min-height: 2em;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    width: 100%;
+    flex: 1 1 auto;
+    outline: 2px solid #797691;
+}
+
+/* 容纳配方div需要gap让子元素的outline生效 */
+.FRG_formula_scroll_box .in_overflow_div {
+    gap: 2px;
+}
+
+/* 配方列表为空时的占位提示：列表容器已有描边，这里不再加outline */
+.FRG_formula_empty_tip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* 一个配方的摘要 */
+.FRG_formula_value {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+/* 配方需求 */
+.FRG_formula_value_l {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60%;
+    outline: 2px solid #797691;
+}
+
+/* 配方产出 */
+.FRG_formula_value_r {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40%;
+    outline: 2px solid #797691;
+}
+
+/* 筛选div */
+.FRG_choice_div {
+    font-size: 0.875rem;
     display: flex;
     align-items: center;
-    justify-content: center;
-    white-space: pre-line;
-    text-align: center;
-    padding: 0.45em;
+    width: 100%;
+    flex: 0 0 10%;
+    gap: 2px;
     outline: 2px solid #797691;
+}
+
+/* 筛选标题 */
+.FRG_choice_title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 1 auto;
+    height: 100%;
+    padding: 0 10px;
+    outline: 2px solid #797691;
+}
+
+/* 筛选当前是否可制作div */
+.FRG_choice_make_flag_div {
+    flex: 0 1 auto;
+    height: 100%;
+    outline: 2px solid #797691;
+}
+
+/* 筛选当前是否可制作按钮 */
+.FRG_choice_make_flag_button {
+    height: 100%;
+}
+
+/* 配方类型筛选div */
+.FRG_choice_type_div {
+    display: flex;
+    justify-content: center;
+    flex: 1 1 auto;
+    height: 100%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+/* 未选定配方时的填充div */
+.FRG_no_formula_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex: 0 0 20%;
+    outline: 2px solid #797691;
+}
+
+/* 选定配方详情div */
+.FRG_formula_Details_div {
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex: 0 0 40%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+/* 锻造成品上排展示三项需求，下排展示产出和操作 */
+#FRG_FM_formula_Details_div,
+#FRG_FF_formula_Details_div {
+    flex-direction: column;
+}
+
+.FRG_formula_Details_up_div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    gap: 2px;
+}
+
+.FRG_FD_F_div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+.FRG_FD_F_value_div {
+    min-height: 0;
+    overflow-y: auto;
+    text-align: center;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    flex: 1;
+}
+
+.FRG_formula_Details_down_div {
+    display: grid;
+    grid-template-columns: 1fr 3fr 2fr 2fr;
+    grid-template-rows: minmax(0, 1fr);
+    flex: 0 0 30%;
+    min-height: 34px;
+    width: 100%;
+    gap: 2px;
+}
+
+#FRG_FM_FD_P_quantity_button,
+#FRG_FF_FD_P_quantity_button {
+    min-width: 0;
+    padding: 0;
+}
+
+#FRG_FM_FD_P_title_div,
+#FRG_FF_FD_P_title_div {
+    font-size: 0.875rem;
+}
+
+/* 需求详情 */
+.FRG_FD_N_div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+    outline: 2px solid #797691;
+}
+
+/* 需求详情具体内容 */
+.FRG_FD_N_scroll_box {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    outline: 2px solid #797691;
+}
+
+/* 锻造界面-配方详情的材料需求，容纳所有需求材料的div */
+#FRG_FF_FD_N_value_div {
+    gap: 2px;
+}
+
+/* 配方筛选的锻造界面-配方详情的材料需求，容纳所有需求材料的div */
+#FRG_FM_FD_N_value_div {
+    gap: 2px;
+}
+
+/* 工作环境详情 */
+.FRG_FD_E_div {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+.FRG_FD_E_value_div {
+    min-height: 0;
+    overflow-y: auto;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    display: flex;
+    justify-content: center;
+    align-items: safe center;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* 产物详情 */
+.FRG_FD_P_div {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+.FRG_FD_P_quantity_button {
+    flex: 1;
+    font-size: 0.875rem;
+}
+
+.FRG_FD_P_value_div {
+    min-height: 0;
+    overflow-y: auto;
+    font-size: 0.875rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    outline: 2px solid #797691;
+}
+
+.FRG_FD_P_make_button {
+    flex: 1;
+    font-size: 1.25rem;
+}
+
+/* 需求筛选或者产物筛选父div */
+.FRG_FL_NorP_div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+/* 配方筛选的筛选界面的通用文本 */
+.FRG_FL_title_div {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    outline: 2px solid #797691;
+}
+
+/* 配方筛选的筛选界面的标题 */
+#FRG_FL_up_title_div {
+    height: 10%;
+}
+
+/* 配方筛选的筛选界面的需求筛选方式多选框 */
+.FRG_FL_choice_type_div {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+/* 单个界面内多个子界面切换单选按钮 */
+.FRG_FL_choice_type_button {
+    height: 100%;
+}
+
+/* 单个界面内多个子界面切换单选按钮 */
+.FRG_FL_choice_type_button label {
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    font-size: 0.9375rem;
+}
+
+/* 配方筛选的筛选界面的需求筛选内容父容器 */
+.FRG_FL_choice_value_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    width: 100%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+/* 配方筛选的筛选界面的需求筛选之选择大类的父容器 */
+.FRG_FL_item_type_choice_div {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 25%;
+    height: 100%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+/* 配方筛选的筛选界面的需求筛选之选择具体物品的父容器 */
+.FRG_FL_item_choice_div {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 50%;
+    height: 100%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+/* 容纳所有配方内容div */
+.FRG_FL_scroll_box {
+    width: 100%;
+    flex: 1 1 auto;
+    outline: 2px solid #797691;
+}
+
+/* 容纳所有配方内容div */
+.FRG_FL_item_choice_value {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+}
+
+/* 展示大类或者小类的按钮 */
+.FRG_FL_item_type_button {
+    width: 100%;
+    height: auto;
+}
+
+/* 单个界面内多个子界面切换单选按钮 */
+.FRG_FL_item_button label,
+.FRG_FL_item_type_button label {
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    font-size: 0.9375rem;
+}
+
+/* 清空筛选或者确定筛选的按钮 */
+.FRG_FL_delete_or_set_button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    height: auto;
+}
+
+/* 展示物品的按钮 */
+.FRG_FL_item_button {
+    height: auto;
+}
+
+/* 配方筛选的锻造界面-顶部筛选说明 */
+#FRG_FM_title_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex: 0 0 10%;
+    gap: 2px;
+}
+
+/* 返回筛选界面按钮 */
+#FRG_FM_back_button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    height: 100%;
+}
+
+/* 顶部筛选说明文本 */
+#FRG_FM_title_value {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    height: 100%;
+    outline: 2px solid #797691;
+}
+
+/* 顶部说明文本 */
+#FRG_EN_title_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 10%;
+    width: 100%;
+    outline: 2px solid #797691;
+}
+
+/* 工作环境界面的详情 */
+#FRG_EN_detail_div {
+    display: flex;
+    width: 100%;
+    height: 90%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+/* 左侧的各种工作环境选择按钮 */
+#FRG_EN_left_div {
+    display: flex;
+    flex-direction: column;
+    width: 30%;
+    height: 100%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+/* 右侧详情 */
+#FRG_EN_right_div {
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+/* 详情上半部分 */
+#FRG_EN_Rup_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+/* 详情上半部分 */
+.FRG_EN_Rup_son_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 50%;
+    height: 100%;
+    gap: 2px;
+}
+
+/* 详情上半部分的标题 */
+.FRG_EN_Rup_title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    outline: 2px solid #797691;
+}
+
+/* 详情上半部分的名称 */
+.FRG_EN_Rup_name {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    aspect-ratio: 1/1;
+    outline: 2px solid #797691;
+}
+
+/* 详情上半部分的描述 */
+.FRG_EN_Rup_desc {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 30%;
+    white-space: pre-wrap;
+    outline: 2px solid #797691;
+}
+
+/* 详情上半部分的描述 */
+#FRG_EN_Rup_arrow_div {
+    display: flex;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.125rem;
+}
+
+/* 详情上半部分 */
+#FRG_EN_Rin_div {
+    display: flex;
+    flex-direction: column;
+    height: 25%;
+    gap: 2px;
+    outline: 2px solid #797691;
+}
+
+#FRG_EN_Rin_value {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    height: 100%;
+}
+
+/* 容纳所有配方内容div */
+#FRG_EN_Rin_div_scroll_box {
+    flex: 1 1 auto;
+    outline: 2px solid #797691;
+}
+
+/* 容纳所有配方内容div */
+#FRG_EN_Rin_value_div {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+/* 详情中部的标题 */
+#FRG_EN_Rin_title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    outline: 2px solid #797691;
+}
+
+/* 工作环境详情界面内的一个通用元素 */
+.FRG_EN_value {
+    /* 每行两个元素 */
+    width: 50%;
+    text-align: center;
+}
+
+
+/* 详情下部div */
+#FRG_EN_Rdown_div {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    height: 15%;
+    outline: 2px solid #797691;
+}
+
+/* 详情独立界面，选择将要创建的工作环境*/
+#FRG_EN_add_choice_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    gap: 10px;
+}
+
+/* 详情独立界面，选择将要创建的工作环境的内容 */
+#FRG_EN_add_choice_value {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    justify-content: center;
+}
+
+/* 当只有一个子元素时，让它占据两列并居中 */
+#FRG_EN_add_choice_value:has(:only-child)> :only-child {
+    grid-column: span 2;
+    text-align: center;
+}
+/* 锻炉燃料详情 */
+#FRG_FD_value_div {
+    font-size: clamp(0.75rem, calc(0.92vw * var(--game-font-scale, 1)), 1rem);
+    overflow-y: auto;
+    justify-content: safe center;
+}
+
+.FRG_furnace_box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    outline: 2px solid #797691;
+}
+
+#FRG_furnace_title {
+    width: 100%;
+    flex: 0 0 10%;
+}
+
+#FRG_furnace_body {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    width: 96%;
+    flex: 1;
+    min-height: 112px;
+    gap: 2px;
+    margin: 2% 0;
+}
+
+#FRG_fuel_supply,
+#FRG_furnace_status {
+    display: grid;
+    grid-template-rows: 22% minmax(0, 1fr) 30%;
+    min-width: 0;
+    gap: 2px;
+}
+
+.FRG_furnace_row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 2px;
+}
+
+#FRG_fuel_list {
+    display: block;
+    overflow-y: auto;
+}
+
+.FRG_fuel_item {
+    width: 100%;
+    min-height: 24px;
+    margin-bottom: 2px;
+}
+
+.FRG_fuel_selected {
+    background-color: #d5e6ff;
+    color: #18273c;
+}
+
+#FRG_fuel_num {
+    min-width: 0;
+    text-align: center;
+}
+
+#FRG_fuel_mode {
+    width: 96%;
+    flex: 0 0 14%;
+}
+
+#FRG_loss_title {
+    width: 90%;
+    flex: 0 0 8%;
+    margin-top: 2%;
+}
+
+#FRG_loss_speed,
+#FRG_loss_presets {
+    width: 90%;
+}
+
+#FRG_loss_presets {
+    flex: 0 0 9%;
+    margin-bottom: 2px;
+}
+
+#FRG_add_fuel,
+#FRG_reserve,
+#FRG_ember,
+#FRG_keep,
+#FRG_minimum,
+#FRG_perfect {
+    font-size: inherit;
+    padding: 0;
+    text-wrap: balance;
 }

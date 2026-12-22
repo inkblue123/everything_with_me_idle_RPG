@@ -78,8 +78,9 @@ function init_live_plan_process(enums) {
         COK_MS: 'cooking', //烹饪-制作调味品
         COK_DS: 'cooking', //烹饪-菜品调味
         COK_EN: 'cooking', //烹饪-工作环境详情
-        FRG_SO: 'forging', //冶炼矿锭
         FRG_FF: 'forging', //锻造成品
+        FRG_FL: 'forging', //配方筛选
+        FRG_FD: 'forging', //锻炉详情
         FRG_EN: 'forging', //工作环境详情
         // EXA: 'elixir_alchemy', //炼丹
         // HBB: 'herbal_bath', //药浴

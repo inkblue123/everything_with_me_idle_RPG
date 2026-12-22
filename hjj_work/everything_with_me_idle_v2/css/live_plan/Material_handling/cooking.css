@@ -138,7 +138,7 @@
     height: 100%;
     flex: 1 1 0;
     box-sizing: border-box;
-    font-size: 15px;
+    font-size: 0.9375rem;
     text-align: center;
 }
 
@@ -277,7 +277,7 @@
 
 .COK_FD_P_quantity_button {
     flex: 1;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .COK_FD_P_value_div {
@@ -291,13 +291,13 @@
 
 .COK_FD_P_make_button {
     flex: 1;
-    font-size: 26px;
+    font-size: 1.625rem;
 }
 
 /* 小窗口保留配方列表空间，详情上部不足时在各栏内部滚动。 */
 @media (max-width: 1600px), (max-height: 850px) {
     .COK_son_div {
-        font-size: 13px;
+        font-size: 0.8125rem;
         line-height: 1.2;
     }
     .COK_choice_title {
@@ -306,7 +306,7 @@
     }
     .COK_choice_make_flag_button {
         padding: 0 2px;
-        font-size: 12px;
+        font-size: 0.75rem;
         white-space: nowrap;
     }
     .COK_sort_label {
@@ -314,14 +314,14 @@
     }
     .COK_sort_select {
         min-width: 0;
-        font-size: 12px;
+        font-size: 0.75rem;
     }
     .COK_sort_button {
         flex: 0 0 auto;
-        font-size: 12px;
+        font-size: 0.75rem;
     }
     .COK_FD_P_quantity_button {
-        font-size: 12px;
+        font-size: 0.75rem;
         line-height: 1;
         white-space: nowrap;
         padding: 0;
@@ -330,14 +330,14 @@
         grid-template-columns: minmax(2.5em, 1fr) minmax(76px, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     }
     .COK_FD_P_make_button {
-        font-size: 18px;
+        font-size: 1.125rem;
         padding: 0;
     }
 }
 
 .COK_FD_S_clear_button {
     /* flex: 1; */
-    font-size: 14px;
+    font-size: 0.875rem;
     height: 20px;
 }
 
@@ -477,7 +477,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 50px;
+    font-size: 3.125rem;
 }
 
 /* 详情上半部分 */

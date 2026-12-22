@@ -122,6 +122,8 @@ function init_game_dom() {
     COK_CD_radio_div.children[0].checked = true;
     const FRG_droptable = document.getElementById('FRG_droptable');
     FRG_droptable.style.display = 'none';
+    const FRG_FF_radio_div = document.getElementById('FRG_FF_radio_div');
+    FRG_FF_radio_div.children[0].checked = true;
     const EXA_droptable = document.getElementById('EXA_droptable');
     EXA_droptable.style.display = 'none';
     const HBB_droptable = document.getElementById('HBB_droptable');

@@ -38,7 +38,7 @@
 
 .control_text_div {
     display: flex;
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 /* 用来描述角色所处位置的容器 */
@@ -67,7 +67,7 @@
     /* min-height: 30px; */
     width: 100%;
     text-align: center;
-    font-size: 15px;
+    font-size: 0.9375rem;
     justify-content: center;
     align-items: center;
     outline: 2px solid #797691;
@@ -79,7 +79,7 @@
     min-height: 30px;
     width: 100%;
     text-align: center;
-    font-size: 15px;
+    font-size: 0.9375rem;
     justify-content: center;
     align-items: center;
 }
@@ -152,7 +152,7 @@
 #supplement_money_button {
     display: flex;
     text-align: center;
-    font-size: 15px;
+    font-size: 0.9375rem;
     height: 20%;
     justify-content: center;
     align-items: center;
@@ -162,7 +162,7 @@
 #trade_button {
     position: relative;
     text-align: center;
-    font-size: 15px;
+    font-size: 0.9375rem;
     height: 30%;
     justify-content: center;
     align-items: center;

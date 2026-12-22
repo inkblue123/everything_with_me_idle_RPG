@@ -63,7 +63,7 @@
     color: white;
     line-height: 1;
     /*设置行间距为1，也就去掉了默认的行间距*/
-    font-size: 20px;
+    font-size: 1.25rem;
 }
 
 /* 血条组件：最大的父元素 */
@@ -263,7 +263,7 @@
     width: 60px;
     height: 45px;
     background-color: rgb(255, 255, 255);
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1;
     text-align: center;
     outline: 2px solid #797691;
@@ -277,7 +277,7 @@
     width: 60px;
     height: 45px;
     background-color: rgb(255, 255, 255);
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1;
     text-align: center;
     outline: 2px solid #797691;
@@ -287,7 +287,7 @@
 .state_show {
     height: auto;
     background-color: rgb(255, 255, 255);
-    font-size: 15px;
+    font-size: 0.9375rem;
     white-space: nowrap;
     outline: 2px solid #797691;
 }
@@ -326,7 +326,7 @@
     height: auto;
     min-height: 2em;
     background-color: rgb(255, 255, 255);
-    font-size: 15px;
+    font-size: 0.9375rem;
     white-space: nowrap;
     justify-content: center;
     align-items: center;
@@ -378,7 +378,7 @@
 .PA_switch_radio_div label {
     width: 50px;
     height: 50px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     /* 让文本按照换行符换行，同时保留空格 */
     white-space: pre-wrap;
 }

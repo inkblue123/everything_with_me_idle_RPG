@@ -2,6 +2,8 @@ import { add_text_object } from '../Text_class.js';
 
 //初始化文本库中与消耗品相关的文本
 function init_Text_consumable(texts) {
+    //燃料
+    init_Text_fuel(texts);
     //食材
     init_Text_ingredient(texts);
     //食品
@@ -38,6 +40,19 @@ function init_Text_consumable(texts) {
     init_Text_ordinary_coin(texts);
     //书
     init_Text_book(texts);
+}
+//燃料
+function init_Text_fuel(texts) {
+    let id;
+
+    id = 'charcoal_briquette';
+    add_text_object(texts, id);
+    texts[id].item_name = '压制炭块';
+    texts[id].item_desc = '用橡木炭压制的锻炉燃料。燃料值 40。';
+    id = 'willow_firewood';
+    add_text_object(texts, id);
+    texts[id].item_name = '柳木柴';
+    texts[id].item_desc = '劈细晾干的柳木，适合补足少量炉火。燃料值 8。';
 }
 //食材
 function init_Text_ingredient(texts) {

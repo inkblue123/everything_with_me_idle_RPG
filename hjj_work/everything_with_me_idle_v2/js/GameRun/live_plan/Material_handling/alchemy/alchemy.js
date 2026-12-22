@@ -1,12 +1,12 @@
-import { get_random, calculate_num_attr } from '../../../Function/math_func.js';
-import { addElement } from '../../../Function/Dom_function.js';
-import { is_Empty_Object, get_item_id_key, get_random_text } from '../../../Function/Function.js';
-import { enemys } from '../../../Data/Enemy/Enemy.js';
-import { items } from '../../../Data/Item/Item.js';
-import { places } from '../../../Data/Place/Place.js';
-import { texts } from '../../../Data/Text/Text.js';
-import { player } from '../../../Player/Player.js';
-import { global } from '../../global_manage.js';
+import { get_random, calculate_num_attr } from '../../../../Function/math_func.js';
+import { addElement } from '../../../../Function/Dom_function.js';
+import { is_Empty_Object, get_item_id_key, get_random_text } from '../../../../Function/Function.js';
+import { enemys } from '../../../../Data/Enemy/Enemy.js';
+import { items } from '../../../../Data/Item/Item.js';
+import { places } from '../../../../Data/Place/Place.js';
+import { texts } from '../../../../Data/Text/Text.js';
+import { player } from '../../../../Player/Player.js';
+import { global } from '../../../global_manage.js';
 
 //炼金术技能管理类
 export class Alchemy_manage {

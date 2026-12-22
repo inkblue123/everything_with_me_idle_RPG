@@ -233,7 +233,7 @@
 
 .SYN_FD_P_quantity_button {
     flex: 1;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .SYN_FD_P_value_div {
@@ -247,7 +247,7 @@
 
 .SYN_FD_P_make_button {
     flex: 1;
-    font-size: 26px;
+    font-size: 1.625rem;
 }
 
 /* 需求筛选或者产物筛选父div */
@@ -294,7 +294,7 @@
     text-align: center;
     width: 100%;
     height: 100%;
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 /* 配方筛选的筛选界面的需求筛选内容父容器 */
@@ -361,7 +361,7 @@
     text-align: center;
     width: 100%;
     height: 100%;
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 /* 清空筛选或者确定筛选的按钮 */
@@ -527,7 +527,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 50px;
+    font-size: 3.125rem;
 }
 
 /* 详情上半部分 */

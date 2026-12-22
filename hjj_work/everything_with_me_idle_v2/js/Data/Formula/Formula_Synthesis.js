@@ -24,6 +24,26 @@ function SYN_Material_L1_Formula(formulas) {
     formulas[id].set_formula_exp('make_exp', 1);
     formulas[id].set_formula_research(3, 1);
 
+    id = 'SYN_charcoal_briquette_1';
+    add_Formula_object(formulas, id);
+    formulas[id].init_formula_data(false, 'synthesis', 'SYN_MK', 'SYN_FM');
+    formulas[id].set_auto_know_unlock();
+    formulas[id].add_formula_work_bench('carpentry_bench', 1);
+    formulas[id].add_formula_material('oak_charcoal', 2);
+    formulas[id].set_formula_product('charcoal_briquette', 1);
+    formulas[id].set_formula_exp('make_exp', 1);
+    formulas[id].set_formula_research(3, 1);
+
+    id = 'SYN_willow_firewood_1';
+    add_Formula_object(formulas, id);
+    formulas[id].init_formula_data(false, 'synthesis', 'SYN_MK', 'SYN_FM');
+    formulas[id].set_auto_know_unlock();
+    formulas[id].add_formula_work_bench('carpentry_bench', 1);
+    formulas[id].add_formula_material('Willow_logs', 1);
+    formulas[id].set_formula_product('willow_firewood', 2);
+    formulas[id].set_formula_exp('make_exp', 1);
+    formulas[id].set_formula_research(3, 1);
+
     id = 'SYN_iron_parts_1';
     add_Formula_object(formulas, id);
     formulas[id].init_formula_data(false, 'synthesis', 'SYN_MK', 'SYN_FM');

@@ -31,6 +31,8 @@ function init_Item_Consumable(items) {
     //法术核心弹药
     init_magic_core_bullet(items);
 
+    //燃料
+    init_fuel(items);
     //鱼饵
     init_bait(items);
     //探索消耗品
@@ -42,6 +44,7 @@ function init_Item_Consumable(items) {
     //书
     init_book(items);
 }
+
 //食材
 function init_ingredient(items) {
     let id;
@@ -279,6 +282,20 @@ function init_magic_core_bullet(items) {
     // id = 'AAAA'; //
     // add_Consumable_object(items, id);
     // items[id].init_Item_other(100, secon_type); //堆叠数量，物品小类，章节归属
+}
+//燃料
+function init_fuel(items) {
+    let id = 'charcoal_briquette';
+    add_Consumable_object(items, id);
+    items[id].init_Item_other(100, 'fuel', 2);
+    items[id].init_Item_price('ordinary_coin', 4);
+    items[id].fuel_value = 40;
+
+    id = 'willow_firewood';
+    add_Consumable_object(items, id);
+    items[id].init_Item_other(100, 'fuel', 2);
+    items[id].init_Item_price('ordinary_coin', 1);
+    items[id].fuel_value = 8;
 }
 //鱼饵
 function init_bait(items) {

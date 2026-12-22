@@ -42,8 +42,9 @@ function init_game_status(enums) {
         GS_unlock_COK_DS: false, //烹饪技能的菜品烹饪子功能是否解锁
         GS_unlock_COK_EN: true, //烹饪技能的工作环境详情子功能是否解锁
         GS_unlock_FRG: false, //锻造技能是否解锁
-        GS_unlock_FRG_SO: true,
         GS_unlock_FRG_FF: true,
+        GS_unlock_FRG_FL: true,
+        GS_unlock_FRG_FD: true,
         GS_unlock_FRG_EN: true,
         GS_unlock_EXA: false, //炼丹技能是否解锁
         GS_unlock_HBB: false, //药浴技能是否解锁
@@ -147,6 +148,7 @@ function init_game_option(enums) {
     id = 'game_option';
     add_Enum_Object(enums, id);
     enums[id] = {
+        OP_picture_FontSize: 16, //画面基准字号（像素）
         OP_game_FPS: 30, //游戏帧率
         OP_game_OptionTipText: 'default', //设置界面提示文本
         OP_game_RASaveLogMax: 10, //流水账界面日志保存数量上限
@@ -156,6 +158,7 @@ function init_game_option(enums) {
     id = 'game_option_type';
     add_Enum_Object(enums, id);
     enums[id] = {
+        OP_picture_FontSize: 'number', //字体大小
         OP_game_FPS: 'select', //游戏帧率
         OP_game_OptionTipText: 'select', //设置界面提示文本
         OP_game_RASaveLogMax: 'select', //流水账界面日志保存数量上限
@@ -163,6 +166,10 @@ function init_game_option(enums) {
         OP_game_TestMode: 'toggle', //测试模式开关
     };
 
+    //画面-字体大小范围（像素）
+    id = 'OP_picture_FontSize';
+    add_Enum_Object(enums, id);
+    enums[id] = { min: 10, max: 24 };
     //游戏-游戏帧率的所有选项
     id = 'OP_game_FPS';
     add_Enum_Object(enums, id);

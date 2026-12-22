@@ -4,6 +4,7 @@ import { texts } from '../../Data/Text/Text.js';
 import { global } from '../global_manage.js';
 // 每个设置的生效函数
 const game_option_func = {
+    OP_picture_FontSize: set_OP_picture_FontSize,
     OP_game_FPS: set_OP_game_FPS,
     OP_game_OptionTipText: set_OP_game_OptionTipText,
     OP_game_RASaveLogMax: set_OP_game_RASaveLogMax,
@@ -12,7 +13,7 @@ const game_option_func = {
 export class Game_Option {
     constructor() {
         for (let option_id in enums['game_option']) {
-            this[option_id] = 0;
+            this[option_id] = enums.game_option_type[option_id] == 'number' ? enums.game_option[option_id] : 0;
         }
     }
     //读取游戏设置
@@ -61,7 +62,7 @@ export class Game_Option {
             option_value = this[option_id];
             //将按钮调整到设置对应的开关状态
         } else {
-            //选项是鼠标拖动的进度条，this对象保存的数值就是选项的具体数值
+            //数值型设置直接使用保存的数值
             option_value = this[option_id];
         }
         //调用对应的生效函数
@@ -69,6 +70,28 @@ export class Game_Option {
         func(option_value, this[option_id]);
     }
 }
+//以 1920 × 1000 的可用画面为 16px 基准，宽高取更紧的一边。
+//只在点击推荐按钮时计算，浏览器缩放和系统显示缩放已反映在 CSS 像素中。
+export function get_recommended_font_size() {
+    let root = document.documentElement;
+    let scale = Math.min(root.clientWidth / 1920, root.clientHeight / 1000);
+    let size = Math.round(enums.game_option.OP_picture_FontSize * scale);
+    let range = enums.OP_picture_FontSize;
+    return Math.max(range.min, Math.min(size, range.max));
+}
+
+function set_OP_picture_FontSize(option_value) {
+    let root = document.documentElement;
+    root.style.fontSize = option_value + 'px';
+    root.style.setProperty('--game-font-scale', option_value / enums.game_option.OP_picture_FontSize);
+    let font_size = document.getElementById('OP_picture_FontSize');
+    font_size.value = option_value + ' px';
+    let minus = document.getElementById('OP_picture_FontSize_minus');
+    let plus = document.getElementById('OP_picture_FontSize_plus');
+    minus.disabled = option_value <= enums.OP_picture_FontSize.min;
+    plus.disabled = option_value >= enums.OP_picture_FontSize.max;
+}
+
 //游戏设置-帧率
 function set_OP_game_FPS(option_value, option_status) {
     //生效数值

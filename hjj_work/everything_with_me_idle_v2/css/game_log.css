@@ -105,12 +105,12 @@
 
 /* 脑海-重要事件，当前事件的名称的div */
 .IE_name_div {
-    font-size: 25px;
+    font-size: 1.5625rem;
 }
 
 /* 脑海-重要事件，当前事件的所有达成条件的div */
 .IE_monitor_data_div {
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 /* 脑海-重要事件，一条达成条件的div */
@@ -129,7 +129,7 @@
     justify-content: center;
     align-items: center;
     /* text-align: center; */
-    font-size: 25px;
+    font-size: 1.5625rem;
     width: 15%;
     outline: 2px solid #797691;
 }
@@ -145,7 +145,7 @@
 
 /* 脑海-重要事件，当前事件的所有奖励的div */
 .IE_finish_reward_div {
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 
@@ -194,7 +194,7 @@
 .IB_select_title_div {
     width: 100%;
     padding: 10px 0;
-    font-size: 15px;
+    font-size: 0.9375rem;
     text-align: center;
     white-space: pre-wrap;
     /* color: #000; */
@@ -232,7 +232,7 @@
     display: flex;
     width: 100%;
     /* padding: 10px 0; */
-    font-size: 15px;
+    font-size: 0.9375rem;
     text-align: center;
     white-space: pre-wrap;
     /* color: #000; */
@@ -243,7 +243,7 @@
 #IB_value_title_text {
     display: flex;
     flex: 1;
-    font-size: 15px;
+    font-size: 0.9375rem;
     justify-content: center;
     align-items: center;
     text-align: center;
@@ -341,4 +341,50 @@
 .OP_button {
     width: 80px;
     height: 45px;
+}
+/* 大字号存档在窄窗口中打开时，允许控件整组移至下一行。 */
+#OP_picture_FontSize_div {
+    height: auto;
+    min-height: 50px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#OP_picture_FontSize_lable {
+    width: auto;
+    height: auto;
+}
+
+#OP_picture_FontSize_value {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    min-height: 50px;
+    flex-wrap: wrap;
+}
+
+/* 推荐按钮按文字宽度伸缩。 */
+#OP_picture_RecommendFontSize {
+    width: auto;
+    padding: 0 0.5em;
+}
+
+#OP_picture_FontSize_controls {
+    white-space: nowrap;
+}
+
+.OP_font_step {
+    width: 2rem;
+    height: 2rem;
+    min-width: 26px;
+    min-height: 26px;
+    font-size: 1rem;
+}
+
+#OP_picture_FontSize {
+    display: inline-block;
+    width: 3.5em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
 }

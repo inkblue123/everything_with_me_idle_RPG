@@ -2,6 +2,7 @@ import { crtElement, addElement, addElement_botton, addElement_radio, addElement
 import { save_game, save_game_show_tip, delete_save_show_tip, load_save_show_tip } from '../LoadAndSave/load.js';
 import { init_save_file_directory, is_file_system_api_supported } from '../LoadAndSave/save_to_file.js';
 import { show_dropdown_table } from '../Function/show_func.js';
+import { get_recommended_font_size } from '../GameRun/global_flag/game_option.js';
 import { global } from '../GameRun/global_manage.js';
 import { enums } from '../Data/Enum/Enum.js';
 import { texts } from '../Data/Text/Text.js';
@@ -156,6 +157,15 @@ function make_mind_div(MD_div) {
             //设置-画面设置
             {
                 var OP_picture_div = addElement(OP_value_div, 'div', 'OP_picture_div', null, 'none');
+                var OP_picture_FontSize_div = addElement(OP_picture_div, 'div', 'OP_picture_FontSize_div', 'OP_TLV_div');
+                var OP_picture_FontSize_lable = addElement(OP_picture_FontSize_div, 'div', 'OP_picture_FontSize_lable', 'OP_T3_div');
+                OP_picture_FontSize_lable.innerHTML = texts.OP_picture_FontSize.option_name_default;
+                var OP_picture_FontSize_value = addElement(OP_picture_FontSize_div, 'div', 'OP_picture_FontSize_value', 'OP_V_div');
+                var OP_picture_FontSize_controls = addElement(OP_picture_FontSize_value, 'span', 'OP_picture_FontSize_controls');
+                addElement_botton(OP_picture_FontSize_controls, 'OP_picture_FontSize_minus', 'OP_font_step', null, '−');
+                addElement(OP_picture_FontSize_controls, 'output', 'OP_picture_FontSize');
+                addElement_botton(OP_picture_FontSize_controls, 'OP_picture_FontSize_plus', 'OP_font_step', null, '+');
+                addElement_botton(OP_picture_FontSize_value, 'OP_picture_RecommendFontSize', 'OP_button', null, '推荐字体大小');
             }
             //设置-音乐设置
             {
@@ -405,6 +415,29 @@ function set_mind_button(Game_log) {
     });
     //设置界面中的按钮
     {
+        //画面设置-字体大小
+        let OP_picture_FontSize = Game_log.querySelector('#OP_picture_FontSize');
+        OP_picture_FontSize.value = enums.game_option.OP_picture_FontSize + ' px';
+        //减小字号
+        let OP_picture_FontSize_minus = Game_log.querySelector('#OP_picture_FontSize_minus');
+        OP_picture_FontSize_minus.setAttribute('aria-label', '减小字号');
+        OP_picture_FontSize_minus.onclick = function () {
+            let size = global.get_flag('OP_picture_FontSize');
+            if (size > enums.OP_picture_FontSize.min) global.set_flag('OP_picture_FontSize', size - 1);
+        };
+        //增大字号
+        let OP_picture_FontSize_plus = Game_log.querySelector('#OP_picture_FontSize_plus');
+        OP_picture_FontSize_plus.setAttribute('aria-label', '增大字号');
+        OP_picture_FontSize_plus.onclick = function () {
+            let size = global.get_flag('OP_picture_FontSize');
+            if (size < enums.OP_picture_FontSize.max) global.set_flag('OP_picture_FontSize', size + 1);
+        };
+        //推荐字体大小
+        let OP_picture_RecommendFontSize = Game_log.querySelector('#OP_picture_RecommendFontSize');
+        OP_picture_RecommendFontSize.title = '按当前游戏窗口大小推荐并应用字号';
+        OP_picture_RecommendFontSize.onclick = function () {
+            global.set_flag('OP_picture_FontSize', get_recommended_font_size());
+        };
         //导出存档
         let OP_game_Save_button = Game_log.querySelector('#OP_game_Save_button');
         OP_game_Save_button.onclick = function () {

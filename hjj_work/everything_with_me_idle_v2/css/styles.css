@@ -1,3 +1,16 @@
+/* 全局字号由画面设置控制，原有组件按 16px 基准使用 rem。 */
+html {
+    font-size: 16px;
+}
+
+/* 表单控件原生字号约为正文的 5/6，组件自己的字号优先。 */
+button,
+input,
+select,
+textarea {
+    font-size: 0.833333rem;
+}
+
 /* 设置页面和容器的基本样式 */
 body,
 html {
@@ -221,7 +234,7 @@ html {
     text-align: center;
     width: 100%;
     height: 100%;
-    font-size: 15px;
+    font-size: 0.9375rem;
     white-space: pre-line;
     box-sizing: border-box;
     /* border: 1px solid #797691; */
@@ -233,7 +246,7 @@ html {
 .switch_radio_div_1 label {
     padding: 10px 0;
     width: 100%;
-    font-size: 15px;
+    font-size: 0.9375rem;
     /*文本大小*/
     text-align: center;
     /* 让文本按照换行符换行，同时保留空格 */
@@ -248,7 +261,7 @@ html {
 .switch_radio_div_2 label {
     padding: 10px 0;
     width: 80%;
-    font-size: 15px;
+    font-size: 0.9375rem;
     /*文本大小*/
     text-align: center;
     /* 让文本按照换行符换行，同时保留空格 */
@@ -263,7 +276,7 @@ html {
 .switch_radio_div_3 label {
     padding: 10px 0;
     width: 60%;
-    font-size: 15px;
+    font-size: 0.9375rem;
     /*文本大小*/
     text-align: center;
     /* 让文本按照换行符换行，同时保留空格 */
@@ -277,7 +290,7 @@ html {
 /* 启动隐藏下拉表格的按钮，第一级 */
 .dropdown_button_1 {
     padding: 10px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     width: 100%;
     cursor: pointer;
 }
@@ -285,7 +298,7 @@ html {
 /* 启动隐藏下拉表格的按钮，第二级 */
 .dropdown_button_2 {
     padding: 10px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     width: 80%;
     cursor: pointer;
 }
@@ -293,7 +306,7 @@ html {
 /* 启动隐藏下拉表格的按钮，第三级 */
 .dropdown_button_3 {
     padding: 10px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     width: 60%;
     cursor: pointer;
 }
@@ -354,7 +367,7 @@ html {
     width: 100%;
     line-height: 1;
     /*设置行间距为1，也就去掉了默认的行间距*/
-    font-size: 15px;
+    font-size: 0.9375rem;
     /*文本大小*/
     /* 文本不可选中 */
     user-select: none;
@@ -377,7 +390,7 @@ html {
     /* 字体颜色 */
     color: white;
     /* 字体大小 */
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 600;
 }
 

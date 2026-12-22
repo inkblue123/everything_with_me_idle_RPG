@@ -130,12 +130,7 @@ function updata_timing_game_data() {
     if (time_node.minutes) {
         //现实时间每秒，游戏内每分钟触发一次
         reborn_mining_ore_timing_func();
-        //锻造是即时操作，空闲时也要刷新熔炉余热。
-        if (global.get_flag('UGS_now_MH_name') == 'forging') {
-            let live_plan_manage = global.get_live_plan_manage();
-            let forging_manage = live_plan_manage.get_LP_live_skill_manage('forging_manage');
-            forging_manage.updata_furnace();
-        }
+        forging_fuel_loss_timing_func();
     }
     if (time_node.hours) {
         //现实时间每分钟，游戏内每小时触发一次
@@ -162,6 +157,13 @@ function reborn_mining_ore_timing_func() {
     let live_plan_manage = global.get_live_plan_manage();
     let Mining_manage = live_plan_manage.get_LP_live_skill_manage('mining_manage');
     Mining_manage.ore_death_reborn();
+}
+
+//每秒结算锻炉燃料损耗
+function forging_fuel_loss_timing_func() {
+    let live_plan_manage = global.get_live_plan_manage();
+    let forging_manage = live_plan_manage.get_LP_live_skill_manage('forging_manage');
+    forging_manage.lose_FRG_fuel();
 }
 
 //定时自动存档任务

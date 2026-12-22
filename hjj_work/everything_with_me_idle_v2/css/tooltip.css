@@ -18,25 +18,25 @@
 /* 正下方有横线的文本 */
 .lable_down {
     border-bottom: solid 1px darkgrey;
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 /* 正上方有横线的文本 */
 .lable_up {
     border-top: solid 1px darkgrey;
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 /* 上下都有横线的文本 */
 .lable_all {
     border-block: solid 1px darkgrey;
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 /* 没有横线的文本 */
 .lable_end {
     display: flex;
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 /* 左边显示类型，右边显示具体内容的div*/
@@ -56,7 +56,7 @@
 /* 左边显示类型，右边显示具体内容的div*/
 .TLV_left {
     display: flex;
-    font-size: 15px;
+    font-size: 0.9375rem;
     align-items: center;
     text-align: left;
 }
@@ -64,7 +64,7 @@
 /* 左边显示类型，右边显示具体内容的div*/
 .TLV_right {
     display: flex;
-    font-size: 15px;
+    font-size: 0.9375rem;
     text-align: right;
     justify-content: center;
     align-items: center;
@@ -154,7 +154,7 @@
     height: 15%;
     justify-content: center;
     align-items: center;
-    font-size: 25px;
+    font-size: 1.5625rem;
 }
 
 /* 存档布局中的文本 */
@@ -164,7 +164,7 @@
     height: 8%;
     justify-content: center;
     align-items: center;
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 /* 存档布局中的文本框 */
@@ -187,14 +187,14 @@
 .SandL_button {
     min-width: 80px;
     min-height: 40px;
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 /* 删除存档界面中的特殊按钮 */
 #SandL_delete_button {
     min-width: 80px;
     min-height: 40px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     background-color: black;
     transition: background-color 5s ease;
 }

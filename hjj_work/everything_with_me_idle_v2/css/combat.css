@@ -48,7 +48,7 @@
     text-align: center;
     /* justify-content: center; */
     /* align-items: center; */
-    font-size: 20px;
+    font-size: 1.25rem;
     /*文本大小*/
     line-height: 1;
     background-color: rgb(250, 19, 19);
@@ -297,7 +297,7 @@
     /* 隐藏溢出内容 */
     text-overflow: ellipsis;
     text-align: center;
-    font-size: 12px;
+    font-size: 0.75rem;
     /* width: 50px; */
     /* height: 50px; */
 }

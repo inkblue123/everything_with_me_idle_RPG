@@ -82,9 +82,11 @@ function work_bench_name(texts) {
     id = 'furnace';
     add_text_object(texts, id);
     texts[id].work_bench_name = '熔炉';
+    texts[id].work_bench_desc = ['', '将矿石冶炼成金属锭，也能加热锻造用的金属。'];
     id = 'smithing_bench';
     add_text_object(texts, id);
     texts[id].work_bench_name = '铁匠工作台';
+    texts[id].work_bench_desc = ['', '配合熔炉，将金属锭锻造成工具。'];
 }
 //初始化文本数据库中没有明确分类的文本
 function init_Text_other(texts) {

@@ -317,6 +317,9 @@ function material_type(texts) {
     id = 'metal_parts';
     add_text_object(texts, id);
     texts[id].type_name = '金属零件';
+    id = 'fuel';
+    add_text_object(texts, id);
+    texts[id].type_name = '燃料';
     id = 'refined_seasoning';
     add_text_object(texts, id);
     texts[id].type_name = '精制调味料';

@@ -146,14 +146,14 @@
 #fishing_rod_div {
     display: flex;
     margin-left: 2%;
-    font-size: 20px;
+    font-size: 1.25rem;
 }
 
 /* 鱼头像ui */
 #fish_head {
     display: flex;
     margin-left: 0%;
-    font-size: 20px;
+    font-size: 1.25rem;
 }
 
 /* 遛鱼进度条：最大的父元素 */
