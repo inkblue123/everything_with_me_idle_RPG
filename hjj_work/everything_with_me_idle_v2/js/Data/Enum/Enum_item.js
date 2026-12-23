@@ -7,6 +7,8 @@ function init_Enum_item(enums) {
     init_store_item_type(enums);
     //以“任意**”为名的物品小类集合
     init_item_all_type(enums);
+    //锻炉手动投入的其他可燃物
+    init_other_fuel_value(enums);
 }
 //枚举类中涉及到物品类型的部分
 function init_item_type(enums) {
@@ -170,6 +172,47 @@ function init_item_all_type(enums) {
     add_Enum_Object(enums, id);
     enums[id] = {
         refined_seasoning: 10, //精制调味料
+    };
+}
+
+//其他可燃物的单件燃料值。专用燃料在消耗品数据库中设置。
+function init_other_fuel_value(enums) {
+    let id = 'other_fuel_value';
+    add_Enum_Object(enums, id);
+    enums[id] = {
+        oak_charcoal: 20, //橡木炭
+        Oak_woodchip: 1, //橡树木屑
+        Willow_woodchip: 1, //柳树木屑
+        birch_woodchip: 1, //桦树木屑
+        pine_woodchip: 1, //松树木屑
+        fir_woodchip: 1, //杉树木屑
+        Oak_logs: 5, //橡树原木
+        Willow_logs: 5, //柳树原木
+        birch_logs: 5, //桦树原木
+        pine_logs: 5, //松树原木
+        fir_logs: 5, //杉树原木
+        decayed_wood: 2, //朽木
+        lightning_bark: 3, //雷杉树皮
+        lightning_branch: 5, //雷击尖枝
+        lightning_iron_logs: 10, //雷击铁杉木
+        frost_marrow_resin: 5, //寒髓松树脂
+        normal_board: 3, //普通木板
+        Oak_board: 3, //橡木板
+        Willow_board: 3, //柳木板
+        birch_board: 3, //桦木板
+        wood_arrow: 1, //木制箭矢
+        wood_dagger: 2, //木匕首
+        wood_sword: 4, //木剑
+        wood_battle_axe: 5, //木制战斧
+        wood_sticks: 4, //木制棍棒
+        wood_hammers: 5, //木制大锤
+        wood_bow: 3, //木弓
+        wood_helmet: 3, //木制头盔
+        wood_chest_armor: 6, //木制胸甲
+        wood_leg_armor: 4, //木制腿甲
+        wood_shoes: 2, //木制鞋子
+        wood_shield: 5, //木盾
+        Bamboo_fishing_rod: 3, //竹鱼竿
     };
 }
 

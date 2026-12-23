@@ -44,7 +44,6 @@ function init_woodchip(items) {
 
     id = 'oak_charcoal'; //橡木炭
     add_Material_object(items, id);
-    items[id].fuel_value = 20;
     items[id].init_Item_other(50, 'fuel', 2);
     items[id].init_Item_price('ordinary_coin', 2);
 
@@ -80,7 +79,6 @@ function init_ordinary_wood(items) {
     items[id].init_Item_price('ordinary_coin', 5); //物品价值
     id = 'Willow_logs'; //柳树原木
     add_Material_object(items, id);
-    items[id].fuel_value = 5;
     items[id].init_Item_other(30, secon_type, 2); //堆叠数量，物品小类，章节归属
     items[id].init_Item_price('ordinary_coin', 6); //物品价值
     id = 'birch_logs'; //桦树原木

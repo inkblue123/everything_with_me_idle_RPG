@@ -1,6 +1,8 @@
 import { items } from '../../../../Data/Item/Item.js';
+import { enums } from '../../../../Data/Enum/Enum.js';
 import { player } from '../../../../Player/Player.js';
-import { addElement_botton } from '../../../../Function/Dom_function.js';
+import { addElement, addElement_botton, add_show_Tooltip } from '../../../../Function/Dom_function.js';
+import { get_item_obj, get_dataset_value, set_dataset_value } from '../../../../Function/Function.js';
 
 //每个地点单独保留炉火，按现实时间结算离开期间的损耗。
 export function init_FRG_furnace(now_time) {
@@ -25,13 +27,23 @@ export function get_FRG_fuels(other = false) {
     let all_item = backpack.get_BP_all_item();
     let fuels = new Map();
     for (let key in all_item) {
+        if (all_item[key].num <= 0) continue;
         let id = all_item[key].id;
         let item = items[id];
-        if (fuels.has(id) || !(item.fuel_value > 0)) continue;
         let is_fuel = item.main_type == 'consumable' && item.secon_type.includes('fuel');
         if (is_fuel == other) continue;
+        let value = other ? enums['other_fuel_value'][id] : item.fuel_value;
+        if (!(value > 0)) continue;
+        //同种装备只展示一行，提示对应最先扣除的稀有度。
+        let rarity = all_item[key].equip_rarity;
+        if (fuels.has(id)) {
+            let fuel = fuels.get(id);
+            let order = enums['special_rarity'];
+            if (rarity && order.indexOf(rarity) < order.indexOf(fuel.equip_rarity)) fuel.equip_rarity = rarity;
+            continue;
+        }
         let num = backpack.get_BP_Item_id_num(id);
-        if (num > 0) fuels.set(id, { id, value: item.fuel_value, num });
+        if (num > 0) fuels.set(id, { id, value, num, equip_rarity: rarity });
     }
     return Array.from(fuels.values()).sort((a, b) => b.value - a.value);
 }
@@ -86,18 +98,50 @@ export function updata_FRG_furnace_div(manage) {
     list.replaceChildren();
     let fuels = get_FRG_fuels(document.getElementById('FRG_other_tab').checked);
     if (!fuels.length) list.innerText = '背包中没有此类物品';
-    let submit = document.getElementById('FRG_add_fuel');
-    submit.disabled = true;
+    document.getElementById('FRG_add_fuel').disabled = true;
     for (let fuel of fuels) {
-        let label = items[fuel.id].name + ' ×' + fuel.num + '  +' + fuel.value;
-        let button = addElement_botton(list, 'FRG_fuel_' + fuel.id, 'FRG_fuel_item', '', label);
-        button.onclick = function () {
-            manage.now_fuel = fuel.id;
-            updata_FRG_furnace_div(manage);
-        };
-        if (fuel.id == manage.now_fuel) {
-            button.classList.add('FRG_fuel_selected');
-            submit.disabled = false;
+        let FRG_fuel_div = addElement(list, 'div', 'FRG_fuel_' + fuel.id, 'FRG_fuel_item');
+        let FRG_fuel_text = addElement(FRG_fuel_div, 'div', null, 'FRG_fuel_text');
+        FRG_fuel_text.innerText = items[fuel.id].name + ' ×' + fuel.num + '  +' + fuel.value;
+        let item_obj = get_item_obj(fuel.id, fuel.num, fuel.equip_rarity);
+        add_show_Tooltip(FRG_fuel_text, 'item', item_obj);
+        set_dataset_value(FRG_fuel_div, 'item_id', fuel.id);
+        set_dataset_value(FRG_fuel_div, 'use_num', 0);
+
+        let FRG_fuel_minus_button = addElement_botton(FRG_fuel_div, null, 'FRG_fuel_minus_button', '', '−');
+        let FRG_fuel_num = addElement(FRG_fuel_div, 'span', null, 'FRG_fuel_num');
+        let FRG_fuel_add_button = addElement_botton(FRG_fuel_div, null, 'FRG_fuel_add_button', '', '+');
+        FRG_fuel_minus_button.setAttribute('aria-label', '减少' + items[fuel.id].name);
+        FRG_fuel_add_button.setAttribute('aria-label', '增加' + items[fuel.id].name);
+        FRG_fuel_minus_button.disabled = true;
+        FRG_fuel_num.innerText = '0';
+        FRG_fuel_minus_button.addEventListener('click', function () {
+            change_FRG_fuel_num(-1);
+        });
+        FRG_fuel_add_button.addEventListener('click', function () {
+            change_FRG_fuel_num(1);
+        });
+
+        function change_FRG_fuel_num(step) {
+            let use_num = get_dataset_value(FRG_fuel_div, 'use_num') + step;
+            use_num = Math.max(0, Math.min(fuel.num, use_num));
+            set_dataset_value(FRG_fuel_div, 'use_num', use_num);
+            FRG_fuel_num.innerText = use_num;
+            FRG_fuel_minus_button.disabled = use_num == 0;
+            FRG_fuel_add_button.disabled = use_num == fuel.num;
+            let selected = get_FRG_FD_fuel();
+            document.getElementById('FRG_add_fuel').disabled = selected.length == 0;
         }
     }
+}
+
+//只读取当前分类中已选择的燃料，切换分类和投入后重新选择。
+export function get_FRG_FD_fuel() {
+    let list = document.getElementById('FRG_fuel_list');
+    let selected = [];
+    for (let row of list.children) {
+        let num = get_dataset_value(row, 'use_num');
+        if (num > 0) selected.push({ id: get_dataset_value(row, 'item_id'), num });
+    }
+    return selected;
 }

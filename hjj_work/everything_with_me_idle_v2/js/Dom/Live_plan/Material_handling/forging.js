@@ -45,8 +45,20 @@ function make_FRG_FF_value_div(FRG_FF_value_div) {
     FRG_FF_choice_title.innerHTML = '筛选';
     //可否锻造筛选按钮
     let FRG_FF_choice_make_flag_div = addElement(FRG_FF_choice_div, 'div', 'FRG_FF_choice_make_flag_div', 'FRG_choice_make_flag_div', '');
-    let FRG_FF_choice_no_make = addElement_botton(FRG_FF_choice_make_flag_div, 'FRG_FF_choice_no_make', 'FRG_choice_make_flag_button', '', '☐当前可锻造');
-    let FRG_FF_choice_can_make = addElement_botton(FRG_FF_choice_make_flag_div, 'FRG_FF_choice_can_make', 'FRG_choice_make_flag_button', 'none', '☑当前可锻造');
+    let FRG_FF_choice_no_make = addElement_botton(
+        FRG_FF_choice_make_flag_div,
+        'FRG_FF_choice_no_make',
+        'FRG_choice_make_flag_button',
+        '',
+        '☐当前可锻造'
+    );
+    let FRG_FF_choice_can_make = addElement_botton(
+        FRG_FF_choice_make_flag_div,
+        'FRG_FF_choice_can_make',
+        'FRG_choice_make_flag_button',
+        'none',
+        '☑当前可锻造'
+    );
     //类型筛选多选框
     let FRG_FF_choice_type_div = addElement(FRG_FF_choice_div, 'div', 'FRG_FF_choice_type_div', 'FRG_choice_type_div', '');
     var FRG_FF_type_A_div = addElement(FRG_FF_choice_type_div, 'div', 'FRG_FF_type_A_div', 'radio_div div_switch_radio');
@@ -91,7 +103,13 @@ function make_FRG_FF_value_div(FRG_FF_value_div) {
     let FRG_FF_FD_P_title_div = addElement(FRG_FF_FD_P_div, 'div', 'FRG_FF_FD_P_title_div', 'Details_div', '');
     FRG_FF_FD_P_title_div.innerHTML = '产出';
     var FRG_FF_FD_P_value_div = addElement(FRG_FF_FD_P_div, 'div', 'FRG_FF_FD_P_value_div', 'FRG_FD_P_value_div');
-    let FRG_FF_FD_P_quantity_button = addElement_botton(FRG_FF_FD_P_div, 'FRG_FF_FD_P_quantity_button', 'FRG_FD_P_quantity_button', undefined, '批量 X1');
+    let FRG_FF_FD_P_quantity_button = addElement_botton(
+        FRG_FF_FD_P_div,
+        'FRG_FF_FD_P_quantity_button',
+        'FRG_FD_P_quantity_button',
+        undefined,
+        '批量 X1'
+    );
     set_dataset_value(FRG_FF_FD_P_quantity_button, 'quantity_num', 1);
 
     let FRG_FF_FD_P_make_button = addElement_botton(FRG_FF_FD_P_div, 'FRG_FF_FD_P_make_button', 'FRG_FD_P_make_button', undefined, '锻造');
@@ -109,44 +127,147 @@ function make_FRG_FL_value_div(FRG_FL_value_div) {
     FRG_FL_N_choice_title_div.innerHTML = '需求筛选';
     //需求筛选方式多选框
     let FRG_FL_N_choice_type_div = addElement(FRG_FL_N_div, 'div', '', 'FRG_FL_choice_type_div', '');
-    var FRG_FL_N_choice_type_A_div = addElement(FRG_FL_N_choice_type_div, 'div', 'FRG_FL_N_choice_type_A_div', 'radio_div FRG_FL_choice_type_button ');
-    addElement_radio(FRG_FL_N_choice_type_A_div, 'FRG_FL_N_T_A_switch_button', 'FRG_FL_N_type_switch', 'FRG_FL_N_T_A', '从所有配方涉及的需求物品中选择');
+    var FRG_FL_N_choice_type_A_div = addElement(
+        FRG_FL_N_choice_type_div,
+        'div',
+        'FRG_FL_N_choice_type_A_div',
+        'radio_div FRG_FL_choice_type_button '
+    );
+    addElement_radio(
+        FRG_FL_N_choice_type_A_div,
+        'FRG_FL_N_T_A_switch_button',
+        'FRG_FL_N_type_switch',
+        'FRG_FL_N_T_A',
+        '从所有配方涉及的需求物品中选择'
+    );
     FRG_FL_N_choice_type_A_div.children[0].checked = true; //初始激活该按钮
-    var FRG_FL_N_choice_type_E_div = addElement(FRG_FL_N_choice_type_div, 'div', 'FRG_FL_N_choice_type_E_div', 'radio_div FRG_FL_choice_type_button ');
+    var FRG_FL_N_choice_type_E_div = addElement(
+        FRG_FL_N_choice_type_div,
+        'div',
+        'FRG_FL_N_choice_type_E_div',
+        'radio_div FRG_FL_choice_type_button '
+    );
     addElement_radio(FRG_FL_N_choice_type_E_div, 'FRG_FL_N_T_E_switch_button', 'FRG_FL_N_type_switch', 'FRG_FL_N_T_E', '从当前拥有的可用物品选择');
 
     //需求材料筛选内容
     let FRG_FL_N_choice_value_div = addElement(FRG_FL_N_div, 'div', '', 'FRG_FL_choice_value_div', '');
     //需求大类筛选
-    let FRG_FL_N_main_type_choice_div = addElement(FRG_FL_N_choice_value_div, 'div', 'FRG_FL_N_main_type_choice_div', 'FRG_FL_item_type_choice_div', '');
+    let FRG_FL_N_main_type_choice_div = addElement(
+        FRG_FL_N_choice_value_div,
+        'div',
+        'FRG_FL_N_main_type_choice_div',
+        'FRG_FL_item_type_choice_div',
+        ''
+    );
     let FRG_FL_N_main_type_choice_title = addElement(FRG_FL_N_main_type_choice_div, 'div', 'FRG_FL_N_main_type_choice_title', 'FRG_FL_title_div', '');
     FRG_FL_N_main_type_choice_title.innerHTML = '需求材料大类';
-    let FRG_FL_N_main_type_delete_button = addElement_botton(FRG_FL_N_main_type_choice_div, 'FRG_FL_N_main_type_delete_button', 'FRG_FL_delete_or_set_button', 'none', '清空筛选');
+    let FRG_FL_N_main_type_delete_button = addElement_botton(
+        FRG_FL_N_main_type_choice_div,
+        'FRG_FL_N_main_type_delete_button',
+        'FRG_FL_delete_or_set_button',
+        'none',
+        '清空筛选'
+    );
 
-    let FRG_FL_N_main_type_choice_scroll_box = addElement(FRG_FL_N_main_type_choice_div, 'div', 'FRG_FL_N_main_type_choice_scroll_box', 'overflow_y_div FRG_FL_scroll_box', '');
-    var FRG_FL_N_main_type_choice_value = addElement(FRG_FL_N_main_type_choice_scroll_box, 'div', 'FRG_FL_N_main_type_choice_value', 'in_overflow_div');
+    let FRG_FL_N_main_type_choice_scroll_box = addElement(
+        FRG_FL_N_main_type_choice_div,
+        'div',
+        'FRG_FL_N_main_type_choice_scroll_box',
+        'overflow_y_div FRG_FL_scroll_box',
+        ''
+    );
+    var FRG_FL_N_main_type_choice_value = addElement(
+        FRG_FL_N_main_type_choice_scroll_box,
+        'div',
+        'FRG_FL_N_main_type_choice_value',
+        'in_overflow_div'
+    );
 
-    let FRG_FL_N_main_type_set_button = addElement_botton(FRG_FL_N_main_type_choice_div, 'FRG_FL_N_main_type_set_button', 'FRG_FL_delete_or_set_button', 'none', '确认筛选');
+    let FRG_FL_N_main_type_set_button = addElement_botton(
+        FRG_FL_N_main_type_choice_div,
+        'FRG_FL_N_main_type_set_button',
+        'FRG_FL_delete_or_set_button',
+        'none',
+        '确认筛选'
+    );
 
     //需求小类筛选
-    let FRG_FL_N_secon_type_choice_div = addElement(FRG_FL_N_choice_value_div, 'div', 'FRG_FL_N_secon_type_choice_div', 'FRG_FL_item_type_choice_div', '');
-    let FRG_FL_N_secon_type_choice_title = addElement(FRG_FL_N_secon_type_choice_div, 'div', 'FRG_FL_N_secon_type_choice_title', 'FRG_FL_title_div', '');
+    let FRG_FL_N_secon_type_choice_div = addElement(
+        FRG_FL_N_choice_value_div,
+        'div',
+        'FRG_FL_N_secon_type_choice_div',
+        'FRG_FL_item_type_choice_div',
+        ''
+    );
+    let FRG_FL_N_secon_type_choice_title = addElement(
+        FRG_FL_N_secon_type_choice_div,
+        'div',
+        'FRG_FL_N_secon_type_choice_title',
+        'FRG_FL_title_div',
+        ''
+    );
     FRG_FL_N_secon_type_choice_title.innerHTML = '需求材料小类';
-    let FRG_FL_N_secon_type_delete_button = addElement_botton(FRG_FL_N_secon_type_choice_div, 'FRG_FL_N_secon_type_delete_button', 'FRG_FL_delete_or_set_button', 'none', '清空筛选');
+    let FRG_FL_N_secon_type_delete_button = addElement_botton(
+        FRG_FL_N_secon_type_choice_div,
+        'FRG_FL_N_secon_type_delete_button',
+        'FRG_FL_delete_or_set_button',
+        'none',
+        '清空筛选'
+    );
 
-    let FRG_FL_N_secon_type_choice_scroll_box = addElement(FRG_FL_N_secon_type_choice_div, 'div', 'FRG_FL_N_secon_type_choice_scroll_box', 'overflow_y_div FRG_FL_scroll_box', '');
-    var FRG_FL_N_secon_type_choice_value = addElement(FRG_FL_N_secon_type_choice_scroll_box, 'div', 'FRG_FL_N_secon_type_choice_value', 'in_overflow_div');
-    let FRG_FL_N_secon_type_set_button = addElement_botton(FRG_FL_N_secon_type_choice_div, 'FRG_FL_N_secon_type_set_button', 'FRG_FL_delete_or_set_button', 'none', '确认筛选');
+    let FRG_FL_N_secon_type_choice_scroll_box = addElement(
+        FRG_FL_N_secon_type_choice_div,
+        'div',
+        'FRG_FL_N_secon_type_choice_scroll_box',
+        'overflow_y_div FRG_FL_scroll_box',
+        ''
+    );
+    var FRG_FL_N_secon_type_choice_value = addElement(
+        FRG_FL_N_secon_type_choice_scroll_box,
+        'div',
+        'FRG_FL_N_secon_type_choice_value',
+        'in_overflow_div'
+    );
+    let FRG_FL_N_secon_type_set_button = addElement_botton(
+        FRG_FL_N_secon_type_choice_div,
+        'FRG_FL_N_secon_type_set_button',
+        'FRG_FL_delete_or_set_button',
+        'none',
+        '确认筛选'
+    );
 
     //具体需求材料筛选
     let FRG_FL_N_item_choice_div = addElement(FRG_FL_N_choice_value_div, 'div', '', 'FRG_FL_item_choice_div', '');
     let FRG_FL_N_item_choice_title = addElement(FRG_FL_N_item_choice_div, 'div', 'FRG_FL_N_item_choice_title', 'FRG_FL_title_div', '');
     FRG_FL_N_item_choice_title.innerHTML = '选择一样物品进行查询';
-    let FRG_FL_N_item_delete_button = addElement_botton(FRG_FL_N_item_choice_div, 'FRG_FL_N_item_delete_button', 'FRG_FL_delete_or_set_button', 'none', '清空筛选');
+    let FRG_FL_N_item_delete_button = addElement_botton(
+        FRG_FL_N_item_choice_div,
+        'FRG_FL_N_item_delete_button',
+        'FRG_FL_delete_or_set_button',
+        'none',
+        '清空筛选'
+    );
 
-    let FRG_FL_N_item_choice_scroll_box = addElement(FRG_FL_N_item_choice_div, 'div', 'FRG_FL_N_item_choice_scroll_box', 'overflow_y_div FRG_FL_scroll_box', '');
-    var FRG_FL_N_item_choice_value = addElement(FRG_FL_N_item_choice_scroll_box, 'div', 'FRG_FL_N_item_choice_value', 'in_overflow_div FRG_FL_item_choice_value');
-    let FRG_FL_N_item_set_button = addElement_botton(FRG_FL_N_item_choice_div, 'FRG_FL_N_item_set_button', 'FRG_FL_delete_or_set_button', 'none', '确认筛选');
+    let FRG_FL_N_item_choice_scroll_box = addElement(
+        FRG_FL_N_item_choice_div,
+        'div',
+        'FRG_FL_N_item_choice_scroll_box',
+        'overflow_y_div FRG_FL_scroll_box',
+        ''
+    );
+    var FRG_FL_N_item_choice_value = addElement(
+        FRG_FL_N_item_choice_scroll_box,
+        'div',
+        'FRG_FL_N_item_choice_value',
+        'in_overflow_div FRG_FL_item_choice_value'
+    );
+    let FRG_FL_N_item_set_button = addElement_botton(
+        FRG_FL_N_item_choice_div,
+        'FRG_FL_N_item_set_button',
+        'FRG_FL_delete_or_set_button',
+        'none',
+        '确认筛选'
+    );
 
     //产物筛选部分
     let FRG_FL_P_div = addElement(FRG_FL_value_div, 'div', '', 'FRG_FL_NorP_div', '');
@@ -155,43 +276,146 @@ function make_FRG_FL_value_div(FRG_FL_value_div) {
     FRG_FL_P_choice_title_div.innerHTML = '产物筛选';
     //产物筛选方式多选框
     let FRG_FL_P_choice_type_div = addElement(FRG_FL_P_div, 'div', '', 'FRG_FL_choice_type_div', '');
-    var FRG_FL_P_choice_type_A_div = addElement(FRG_FL_P_choice_type_div, 'div', 'FRG_FL_P_choice_type_A_div', 'radio_div FRG_FL_choice_type_button ');
-    addElement_radio(FRG_FL_P_choice_type_A_div, 'FRG_FL_P_T_A_switch_button', 'FRG_FL_P_type_switch', 'FRG_FL_P_T_A', '从所有配方涉及的产物物品中选择');
+    var FRG_FL_P_choice_type_A_div = addElement(
+        FRG_FL_P_choice_type_div,
+        'div',
+        'FRG_FL_P_choice_type_A_div',
+        'radio_div FRG_FL_choice_type_button '
+    );
+    addElement_radio(
+        FRG_FL_P_choice_type_A_div,
+        'FRG_FL_P_T_A_switch_button',
+        'FRG_FL_P_type_switch',
+        'FRG_FL_P_T_A',
+        '从所有配方涉及的产物物品中选择'
+    );
     FRG_FL_P_choice_type_A_div.children[0].checked = true; //初始激活该按钮
-    var FRG_FL_P_choice_type_E_div = addElement(FRG_FL_P_choice_type_div, 'div', 'FRG_FL_P_choice_type_E_div', 'radio_div FRG_FL_choice_type_button ');
+    var FRG_FL_P_choice_type_E_div = addElement(
+        FRG_FL_P_choice_type_div,
+        'div',
+        'FRG_FL_P_choice_type_E_div',
+        'radio_div FRG_FL_choice_type_button '
+    );
     addElement_radio(FRG_FL_P_choice_type_E_div, 'FRG_FL_P_T_E_switch_button', 'FRG_FL_P_type_switch', 'FRG_FL_P_T_E', '从当前拥有的可用物品选择');
 
     //产物材料筛选内容
     let FRG_FL_P_choice_value_div = addElement(FRG_FL_P_div, 'div', '', 'FRG_FL_choice_value_div', '');
     //产物大类筛选
-    let FRG_FL_P_main_type_choice_div = addElement(FRG_FL_P_choice_value_div, 'div', 'FRG_FL_P_main_type_choice_div', 'FRG_FL_item_type_choice_div', '');
+    let FRG_FL_P_main_type_choice_div = addElement(
+        FRG_FL_P_choice_value_div,
+        'div',
+        'FRG_FL_P_main_type_choice_div',
+        'FRG_FL_item_type_choice_div',
+        ''
+    );
     let FRG_FL_P_main_type_choice_title = addElement(FRG_FL_P_main_type_choice_div, 'div', 'FRG_FL_P_main_type_choice_title', 'FRG_FL_title_div', '');
     FRG_FL_P_main_type_choice_title.innerHTML = '产物材料大类';
-    let FRG_FL_P_main_type_delete_button = addElement_botton(FRG_FL_P_main_type_choice_div, 'FRG_FL_P_main_type_delete_button', 'FRG_FL_delete_or_set_button', 'none', '清空筛选');
+    let FRG_FL_P_main_type_delete_button = addElement_botton(
+        FRG_FL_P_main_type_choice_div,
+        'FRG_FL_P_main_type_delete_button',
+        'FRG_FL_delete_or_set_button',
+        'none',
+        '清空筛选'
+    );
 
-    let FRG_FL_P_main_type_choice_scroll_box = addElement(FRG_FL_P_main_type_choice_div, 'div', 'FRG_FL_P_main_type_choice_scroll_box', 'overflow_y_div FRG_FL_scroll_box', '');
-    var FRG_FL_P_main_type_choice_value = addElement(FRG_FL_P_main_type_choice_scroll_box, 'div', 'FRG_FL_P_main_type_choice_value', 'in_overflow_div');
-    let FRG_FL_P_main_type_set_button = addElement_botton(FRG_FL_P_main_type_choice_div, 'FRG_FL_P_main_type_set_button', 'FRG_FL_delete_or_set_button', 'none', '确认筛选');
+    let FRG_FL_P_main_type_choice_scroll_box = addElement(
+        FRG_FL_P_main_type_choice_div,
+        'div',
+        'FRG_FL_P_main_type_choice_scroll_box',
+        'overflow_y_div FRG_FL_scroll_box',
+        ''
+    );
+    var FRG_FL_P_main_type_choice_value = addElement(
+        FRG_FL_P_main_type_choice_scroll_box,
+        'div',
+        'FRG_FL_P_main_type_choice_value',
+        'in_overflow_div'
+    );
+    let FRG_FL_P_main_type_set_button = addElement_botton(
+        FRG_FL_P_main_type_choice_div,
+        'FRG_FL_P_main_type_set_button',
+        'FRG_FL_delete_or_set_button',
+        'none',
+        '确认筛选'
+    );
 
     //产物小类筛选
-    let FRG_FL_P_secon_type_choice_div = addElement(FRG_FL_P_choice_value_div, 'div', 'FRG_FL_P_secon_type_choice_div', 'FRG_FL_item_type_choice_div', '');
-    let FRG_FL_P_secon_type_choice_title = addElement(FRG_FL_P_secon_type_choice_div, 'div', 'FRG_FL_P_secon_type_choice_title', 'FRG_FL_title_div', '');
+    let FRG_FL_P_secon_type_choice_div = addElement(
+        FRG_FL_P_choice_value_div,
+        'div',
+        'FRG_FL_P_secon_type_choice_div',
+        'FRG_FL_item_type_choice_div',
+        ''
+    );
+    let FRG_FL_P_secon_type_choice_title = addElement(
+        FRG_FL_P_secon_type_choice_div,
+        'div',
+        'FRG_FL_P_secon_type_choice_title',
+        'FRG_FL_title_div',
+        ''
+    );
     FRG_FL_P_secon_type_choice_title.innerHTML = '产物材料小类';
-    let FRG_FL_P_secon_type_delete_button = addElement_botton(FRG_FL_P_secon_type_choice_div, 'FRG_FL_P_secon_type_delete_button', 'FRG_FL_delete_or_set_button', 'none', '清空筛选');
+    let FRG_FL_P_secon_type_delete_button = addElement_botton(
+        FRG_FL_P_secon_type_choice_div,
+        'FRG_FL_P_secon_type_delete_button',
+        'FRG_FL_delete_or_set_button',
+        'none',
+        '清空筛选'
+    );
 
-    let FRG_FL_P_secon_type_choice_scroll_box = addElement(FRG_FL_P_secon_type_choice_div, 'div', 'FRG_FL_P_secon_type_choice_scroll_box', 'overflow_y_div FRG_FL_scroll_box', '');
-    var FRG_FL_P_secon_type_choice_value = addElement(FRG_FL_P_secon_type_choice_scroll_box, 'div', 'FRG_FL_P_secon_type_choice_value', 'in_overflow_div ');
-    let FRG_FL_P_secon_type_set_button = addElement_botton(FRG_FL_P_secon_type_choice_div, 'FRG_FL_P_secon_type_set_button', 'FRG_FL_delete_or_set_button', 'none', '确认筛选');
+    let FRG_FL_P_secon_type_choice_scroll_box = addElement(
+        FRG_FL_P_secon_type_choice_div,
+        'div',
+        'FRG_FL_P_secon_type_choice_scroll_box',
+        'overflow_y_div FRG_FL_scroll_box',
+        ''
+    );
+    var FRG_FL_P_secon_type_choice_value = addElement(
+        FRG_FL_P_secon_type_choice_scroll_box,
+        'div',
+        'FRG_FL_P_secon_type_choice_value',
+        'in_overflow_div '
+    );
+    let FRG_FL_P_secon_type_set_button = addElement_botton(
+        FRG_FL_P_secon_type_choice_div,
+        'FRG_FL_P_secon_type_set_button',
+        'FRG_FL_delete_or_set_button',
+        'none',
+        '确认筛选'
+    );
 
     //具体产物筛选
     let FRG_FL_P_item_choice_div = addElement(FRG_FL_P_choice_value_div, 'div', '', 'FRG_FL_item_choice_div', '');
     let FRG_FL_P_item_choice_title = addElement(FRG_FL_P_item_choice_div, 'div', 'FRG_FL_P_item_choice_title', 'FRG_FL_title_div', '');
     FRG_FL_P_item_choice_title.innerHTML = '选择一样物品进行查询';
-    let FRG_FL_P_item_delete_button = addElement_botton(FRG_FL_P_item_choice_div, 'FRG_FL_P_item_delete_button', 'FRG_FL_delete_or_set_button', 'none', '清空筛选');
+    let FRG_FL_P_item_delete_button = addElement_botton(
+        FRG_FL_P_item_choice_div,
+        'FRG_FL_P_item_delete_button',
+        'FRG_FL_delete_or_set_button',
+        'none',
+        '清空筛选'
+    );
 
-    let FRG_FL_P_item_choice_scroll_box = addElement(FRG_FL_P_item_choice_div, 'div', 'FRG_FL_P_item_choice_scroll_box', 'overflow_y_div FRG_FL_scroll_box', '');
-    var FRG_FL_P_item_choice_value = addElement(FRG_FL_P_item_choice_scroll_box, 'div', 'FRG_FL_P_item_choice_value', 'in_overflow_div FRG_FL_item_choice_value');
-    let FRG_FL_P_item_set_button = addElement_botton(FRG_FL_P_item_choice_div, 'FRG_FL_P_item_set_button', 'FRG_FL_delete_or_set_button', 'none', '确认筛选');
+    let FRG_FL_P_item_choice_scroll_box = addElement(
+        FRG_FL_P_item_choice_div,
+        'div',
+        'FRG_FL_P_item_choice_scroll_box',
+        'overflow_y_div FRG_FL_scroll_box',
+        ''
+    );
+    var FRG_FL_P_item_choice_value = addElement(
+        FRG_FL_P_item_choice_scroll_box,
+        'div',
+        'FRG_FL_P_item_choice_value',
+        'in_overflow_div FRG_FL_item_choice_value'
+    );
+    let FRG_FL_P_item_set_button = addElement_botton(
+        FRG_FL_P_item_choice_div,
+        'FRG_FL_P_item_set_button',
+        'FRG_FL_delete_or_set_button',
+        'none',
+        '确认筛选'
+    );
 }
 //锻造第三个子界面，配方筛选的锻造界面
 function make_FRG_FM_value_div(FRG_FM_value_div) {
@@ -199,7 +423,6 @@ function make_FRG_FM_value_div(FRG_FM_value_div) {
     let FRG_FM_title_div = addElement(FRG_FM_value_div, 'div', 'FRG_FM_title_div', '', '');
     let FRG_FM_back_button = addElement_botton(FRG_FM_title_div, 'FRG_FM_back_button', '', '', '← 返回');
     let FRG_FM_title_value = addElement(FRG_FM_title_div, 'div', 'FRG_FM_title_value', '', '');
-
 
     //配方部分标题
     let FRG_FM_formula_title_div = addElement(FRG_FM_value_div, 'div', 'FRG_FM_formula_title_div', 'FRG_formula_title_div', '');
@@ -221,8 +444,20 @@ function make_FRG_FM_value_div(FRG_FM_value_div) {
     FRG_FM_choice_title.innerHTML = '筛选';
     //可否锻造筛选按钮
     let FRG_FM_choice_make_flag_div = addElement(FRG_FM_choice_div, 'div', 'FRG_FM_choice_make_flag_div', 'FRG_choice_make_flag_div', '');
-    let FRG_FM_choice_no_make = addElement_botton(FRG_FM_choice_make_flag_div, 'FRG_FM_choice_no_make', 'FRG_choice_make_flag_button', '', '☐当前可锻造');
-    let FRG_FM_choice_can_make = addElement_botton(FRG_FM_choice_make_flag_div, 'FRG_FM_choice_can_make', 'FRG_choice_make_flag_button', 'none', '☑当前可锻造');
+    let FRG_FM_choice_no_make = addElement_botton(
+        FRG_FM_choice_make_flag_div,
+        'FRG_FM_choice_no_make',
+        'FRG_choice_make_flag_button',
+        '',
+        '☐当前可锻造'
+    );
+    let FRG_FM_choice_can_make = addElement_botton(
+        FRG_FM_choice_make_flag_div,
+        'FRG_FM_choice_can_make',
+        'FRG_choice_make_flag_button',
+        'none',
+        '☑当前可锻造'
+    );
     //类型筛选多选框
     let FRG_FM_choice_type_div = addElement(FRG_FM_choice_div, 'div', 'FRG_FM_choice_type_div', 'FRG_choice_type_div', '');
     var FRG_FM_type_A_div = addElement(FRG_FM_choice_type_div, 'div', 'FRG_FM_type_A_div', 'radio_div div_switch_radio');
@@ -267,17 +502,25 @@ function make_FRG_FM_value_div(FRG_FM_value_div) {
     let FRG_FM_FD_P_title_div = addElement(FRG_FM_FD_P_div, 'div', 'FRG_FM_FD_P_title_div', 'Details_div', '');
     FRG_FM_FD_P_title_div.innerHTML = '产出';
     var FRG_FM_FD_P_value_div = addElement(FRG_FM_FD_P_div, 'div', 'FRG_FM_FD_P_value_div', 'FRG_FD_P_value_div');
-    let FRG_FM_FD_P_quantity_button = addElement_botton(FRG_FM_FD_P_div, 'FRG_FM_FD_P_quantity_button', 'FRG_FD_P_quantity_button', undefined, '批量 X1');
+    let FRG_FM_FD_P_quantity_button = addElement_botton(
+        FRG_FM_FD_P_div,
+        'FRG_FM_FD_P_quantity_button',
+        'FRG_FD_P_quantity_button',
+        undefined,
+        '批量 X1'
+    );
     set_dataset_value(FRG_FM_FD_P_quantity_button, 'quantity_num', 1);
 
     let FRG_FM_FD_P_make_button = addElement_botton(FRG_FM_FD_P_div, 'FRG_FM_FD_P_make_button', 'FRG_FD_P_make_button', undefined, '锻造');
 }
 //锻造第四个子界面，锻炉详情界面
 function make_FRG_FD_value_div(FRG_FD_value_div) {
-    let title = addElement(FRG_FD_value_div, 'div', 'FRG_furnace_title', 'FRG_furnace_box');
-    title.innerText = '当前地点的锻炉燃料详情';
-    let body = addElement(FRG_FD_value_div, 'div', 'FRG_furnace_body');
-    let supply = addElement(body, 'div', 'FRG_fuel_supply');
+    //锻炉上部，燃料列表、投入操作和当前炉内燃料
+    let FRG_FD_up_div = addElement(FRG_FD_value_div, 'div', 'FRG_FD_up_div', null, '');
+    let FRG_furnace_title = addElement(FRG_FD_up_div, 'div', 'FRG_furnace_title', 'FRG_furnace_box');
+    FRG_furnace_title.innerText = '当前地点的锻炉燃料详情';
+    let FRG_furnace_body = addElement(FRG_FD_up_div, 'div', 'FRG_furnace_body');
+    let supply = addElement(FRG_furnace_body, 'div', 'FRG_fuel_supply');
     let tabs = addElement(supply, 'div', null, 'FRG_furnace_row');
     let fuel_tab = addElement(tabs, 'div', null, 'radio_div div_switch_radio');
     let fuel_radio = addElement_radio(fuel_tab, 'FRG_fuel_tab', 'FRG_fuel_switch', 'fuel', '燃料');
@@ -286,25 +529,26 @@ function make_FRG_FD_value_div(FRG_FD_value_div) {
     addElement_radio(other_tab, 'FRG_other_tab', 'FRG_fuel_switch', 'other', '其他可燃物');
     addElement(supply, 'div', 'FRG_fuel_list', 'FRG_furnace_box');
     let actions = addElement(supply, 'div', null, 'FRG_furnace_row');
-    let num = addElement(actions, 'input', 'FRG_fuel_num');
-    num.type = 'number';
-    num.min = 1;
-    num.value = 1;
-    num.title = '投入数量';
     addElement_botton(actions, 'FRG_add_fuel', '', '', '投入锻炉');
     let reserve = addElement_botton(actions, 'FRG_reserve', '', '', '投入维持燃料');
     reserve.disabled = true;
     reserve.title = '维持燃料暂未开放';
 
-    let status = addElement(body, 'div', 'FRG_furnace_status');
+    let status = addElement(FRG_furnace_body, 'div', 'FRG_furnace_status');
     let now = addElement(status, 'div', null, 'FRG_furnace_box');
     now.innerText = '当前';
     addElement(status, 'div', 'FRG_furnace_value', 'FRG_furnace_box');
+    //维持燃料槽预留在炉内燃料右侧，后续由底部向上填充
+    let FRG_reserve_frame = addElement(status, 'div', 'FRG_reserve_frame', 'FRG_furnace_box');
+    FRG_reserve_frame.title = reserve.title;
+    addElement(FRG_reserve_frame, 'div', 'FRG_reserve_current');
     let ember = addElement_botton(status, 'FRG_ember', '', '', '获取余火（0）');
     ember.disabled = true;
     ember.title = '余火暂未开放';
 
-    let mode = addElement(FRG_FD_value_div, 'div', 'FRG_fuel_mode', 'FRG_furnace_row');
+    //锻炉中部，锻造时的燃料选择逻辑
+    let FRG_FD_middle_div = addElement(FRG_FD_value_div, 'div', 'FRG_FD_middle_div', null, '');
+    let mode = addElement(FRG_FD_middle_div, 'div', 'FRG_fuel_mode', 'FRG_furnace_row');
     let label = addElement(mode, 'div', null, 'FRG_furnace_box');
     label.innerText = '锻造时自动选料';
     let minimum = addElement_botton(mode, 'FRG_minimum', '', '', '☑ 凑齐最低');
@@ -316,17 +560,19 @@ function make_FRG_FD_value_div(FRG_FD_value_div) {
     keep.disabled = true;
     keep.title = reserve.title;
 
-    addElement(FRG_FD_value_div, 'div', 'FRG_loss_title', 'FRG_furnace_box');
-    let speed = addElement(FRG_FD_value_div, 'input', 'FRG_loss_speed');
+    //锻炉下部，燃料损耗速度
+    let FRG_FD_down_div = addElement(FRG_FD_value_div, 'div', 'FRG_FD_down_div', null, '');
+    addElement(FRG_FD_down_div, 'div', 'FRG_loss_title', 'FRG_furnace_box');
+    let speed = addElement(FRG_FD_down_div, 'input', 'FRG_loss_speed');
     speed.type = 'range';
     speed.min = -10;
     speed.max = 10;
     speed.value = 0;
     speed.setAttribute('aria-label', '锻炉燃料损耗速度');
-    let presets = addElement(FRG_FD_value_div, 'div', 'FRG_loss_presets', 'FRG_furnace_row');
-    addElement_botton(presets, 'FRG_loss_stop', '', '', '永不消耗');
-    addElement_botton(presets, 'FRG_loss_default', '', '', '默认');
-    addElement_botton(presets, 'FRG_loss_fast', '', '', '10倍消耗');
+    let FRG_loss_tips = addElement(FRG_FD_down_div, 'div', 'FRG_loss_tips', 'FRG_furnace_row');
+    addElement(FRG_loss_tips, 'span', 'FRG_loss_stop').innerText = '永不消耗';
+    addElement(FRG_loss_tips, 'span', 'FRG_loss_default').innerText = '默认';
+    addElement(FRG_loss_tips, 'span', 'FRG_loss_fast').innerText = '10倍消耗';
 }
 //锻造第五个子界面，工作环境界面
 function make_FRG_EN_value_div(FRG_EN_value_div) {
@@ -553,16 +799,14 @@ function set_FRG_furnace_button(FRG_value_div) {
         radio.onchange = function () {
             let live_plan_manage = global.get_live_plan_manage();
             let forging_manage = live_plan_manage.get_LP_live_skill_manage('forging_manage');
-            forging_manage.now_fuel = undefined;
             forging_manage.updata_live_plan_div('FRG_FD');
         };
     }
     let submit = FRG_value_div.querySelector('#FRG_add_fuel');
-    let num = FRG_value_div.querySelector('#FRG_fuel_num');
     submit.onclick = function () {
         let live_plan_manage = global.get_live_plan_manage();
         let forging_manage = live_plan_manage.get_LP_live_skill_manage('forging_manage');
-        forging_manage.add_FRG_fuel(num.valueAsNumber);
+        forging_manage.add_FRG_fuel();
     };
     let speed = FRG_value_div.querySelector('#FRG_loss_speed');
     speed.oninput = function () {
@@ -572,13 +816,6 @@ function set_FRG_furnace_button(FRG_value_div) {
         let step = speed.valueAsNumber;
         forging_manage.set_FRG_loss_speed(step < 0 ? (step + 10) / 10 : (10 + step * 9) / 10);
     };
-    for (let [id, value] of [['stop', -10], ['default', 0], ['fast', 10]]) {
-        let button = FRG_value_div.querySelector('#FRG_loss_' + id);
-        button.onclick = function () {
-            speed.value = value;
-            speed.oninput();
-        };
-    }
 }
 //工作环境详情
 function set_FRG_environment_button(FRG_value_div) {

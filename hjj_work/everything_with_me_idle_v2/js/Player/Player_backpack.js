@@ -277,7 +277,7 @@ export class Player_backpack {
         //收集该装备背包里各个稀有度的key，并按稀有度低到高排序
         let rarity_key_arr = new Array();
         for (let item_key in BP_data.BP_key) {
-            let rarity = item_key.split(':')[1]; //从背包key解析稀有度
+            let rarity = this.backpack_items[item_key].equip_rarity;
             rarity_key_arr.push({ key: item_key, rarity: rarity });
         }
         rarity_key_arr.sort((a, b) => rarity_order.indexOf(a.rarity) - rarity_order.indexOf(b.rarity));

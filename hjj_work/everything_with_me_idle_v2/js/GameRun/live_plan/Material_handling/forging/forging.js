@@ -1,4 +1,4 @@
-import { init_FRG_furnace, settle_FRG_furnace, get_FRG_fuels, select_FRG_fuel, updata_FRG_fuel_div, updata_FRG_furnace_value, updata_FRG_furnace_div } from './FRG_fuel.js';
+import { init_FRG_furnace, settle_FRG_furnace, get_FRG_fuels, get_FRG_FD_fuel, select_FRG_fuel, updata_FRG_fuel_div, updata_FRG_furnace_value, updata_FRG_furnace_div } from './FRG_fuel.js';
 import { get_radio_switch_click_value } from '../../../../Function/Dom_function.js';
 import { is_Empty_Object } from '../../../../Function/Function.js';
 import { updata_formula_UI_placeholder } from '../../../../Function/Updata_func.js';
@@ -33,7 +33,6 @@ export class Forging_manage {
     constructor() {
         this.now_place = 'village_home'; //当前地点
         this.furnaces = {};
-        this.now_fuel = undefined;
         this.now_formula; //当前选定的配方
         this.now_filter_type; //当前在配方筛选界面选定的类型
         this.now_filter_value; //当前在配方筛选界面选定的内容
@@ -55,14 +54,27 @@ export class Forging_manage {
         let fuels = cost > furnace.fuel ? get_FRG_fuels() : [];
         return select_FRG_fuel(fuels, cost, furnace.fuel);
     }
-    add_FRG_fuel(num) {
-        let furnace = this.get_FRG_furnace();
+    add_FRG_fuel() {
+        let selected = get_FRG_FD_fuel();
+        if (!selected.length) return;
+        //投入前重新核对整批库存，避免背包发生变化时只投入部分燃料。
         let other = document.getElementById('FRG_other_tab').checked;
-        let fuel = get_FRG_fuels(other).find(entry => entry.id == this.now_fuel);
-        if (!fuel || !Number.isSafeInteger(num) || num < 1 || num > fuel.num) return;
+        let fuels = get_FRG_fuels(other);
+        let total = 0;
+        for (let entry of selected) {
+            let fuel = fuels.find(item => item.id == entry.id);
+            if (!fuel || !Number.isSafeInteger(entry.num) || entry.num > fuel.num) {
+                updata_FRG_furnace_div(this);
+                return;
+            }
+            total += entry.num * fuel.value;
+        }
         let backpack = player.get_player_backpack();
-        if (backpack.Player_lose_formula_item(fuel.id, num) != num) return;
-        furnace.fuel += num * fuel.value;
+        for (let entry of selected) {
+            backpack.Player_lose_formula_item(entry.id, entry.num);
+        }
+        let furnace = this.get_FRG_furnace();
+        furnace.fuel += total;
         updata_FRG_furnace_div(this);
     }
     set_FRG_loss_speed(speed) {

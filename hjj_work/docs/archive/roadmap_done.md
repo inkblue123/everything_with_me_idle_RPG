@@ -1,6 +1,8 @@
 # 已完成条目快照（roadmap 归档）
 
 - 2026-12-19 V2 画面字号设置。四种窗口尺寸均通过字号加减、上下限、推荐和读档验证，见 `_devtools/font_check/index.html`。
+- 2026-12-23 V2 其他可燃物。独立表、手动投入、自动选料隔离及低稀有度装备优先扣除通过浏览器验证，见 `_devtools/forging_check/run_check.js`。
+- 2026-12-23 V2 锻炉批量投入。燃料排序、逐行计数、整批库存校验和预留竖条通过浏览器验证，见 `_devtools/forging_check/run_check.js`。
 - 2026-12-19 V2 锻造。独立样式、成品列表、配方筛选、工作环境、自动选料及锻炉自然损耗通过浏览器验证，见 `_devtools/forging_check/index.html`。
 
 - 2026-12-19 V2 村庄生活技能联动。9 条配方解锁、料理加成和工具穿脱通过验证，见 `_devtools/formula_check/auto_know_unlock_check.mjs` 和 `_devtools/dish_check/run_check.mjs` 的 `--v2` 用例。
