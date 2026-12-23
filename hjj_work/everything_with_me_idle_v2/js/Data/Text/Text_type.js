@@ -232,6 +232,9 @@ function consumable_type(texts) {
     id = 'magic_core_bullet';
     add_text_object(texts, id);
     texts[id].type_name = '法术核心弹药';
+    id = 'fuel';
+    add_text_object(texts, id);
+    texts[id].type_name = '燃料';
     id = 'bait';
     add_text_object(texts, id);
     texts[id].type_name = '鱼饵';
@@ -275,9 +278,6 @@ function material_type(texts) {
     id = 'woodchip';
     add_text_object(texts, id);
     texts[id].type_name = '木屑';
-    id = 'fuel';
-    add_text_object(texts, id);
-    texts[id].type_name = '燃料';
     id = 'ordinary_wood';
     add_text_object(texts, id);
     texts[id].type_name = '凡木';
@@ -317,9 +317,6 @@ function material_type(texts) {
     id = 'metal_parts';
     add_text_object(texts, id);
     texts[id].type_name = '金属零件';
-    id = 'fuel';
-    add_text_object(texts, id);
-    texts[id].type_name = '燃料';
     id = 'refined_seasoning';
     add_text_object(texts, id);
     texts[id].type_name = '精制调味料';
