@@ -97,6 +97,7 @@ export function updata_FRG_furnace_div(manage) {
     let list = document.getElementById('FRG_fuel_list');
     list.replaceChildren();
     let fuels = get_FRG_fuels(document.getElementById('FRG_other_tab').checked);
+    list.classList.toggle('FRG_fuel_list_empty', fuels.length === 0);
     if (!fuels.length) list.innerText = '背包中没有此类物品';
     document.getElementById('FRG_add_fuel').disabled = true;
     for (let fuel of fuels) {

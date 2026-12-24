@@ -519,37 +519,39 @@ function make_FRG_FD_value_div(FRG_FD_value_div) {
     let FRG_FD_up_div = addElement(FRG_FD_value_div, 'div', 'FRG_FD_up_div', null, '');
     let FRG_furnace_title = addElement(FRG_FD_up_div, 'div', 'FRG_furnace_title', 'FRG_furnace_box');
     FRG_furnace_title.innerText = '当前地点的锻炉燃料详情';
-    let FRG_furnace_body = addElement(FRG_FD_up_div, 'div', 'FRG_furnace_body');
-    let supply = addElement(FRG_furnace_body, 'div', 'FRG_fuel_supply');
-    let tabs = addElement(supply, 'div', null, 'FRG_furnace_row');
+    let FRG_furnace_body_div = addElement(FRG_FD_up_div, 'div', 'FRG_furnace_body_div');
+    let FRG_fuel_supply = addElement(FRG_furnace_body_div, 'div', 'FRG_fuel_supply');
+    let tabs = addElement(FRG_fuel_supply, 'div', 'FRG_fuel_tab_div');
     let fuel_tab = addElement(tabs, 'div', null, 'radio_div div_switch_radio');
     let fuel_radio = addElement_radio(fuel_tab, 'FRG_fuel_tab', 'FRG_fuel_switch', 'fuel', '燃料');
     fuel_radio.checked = true;
     let other_tab = addElement(tabs, 'div', null, 'radio_div div_switch_radio');
     addElement_radio(other_tab, 'FRG_other_tab', 'FRG_fuel_switch', 'other', '其他可燃物');
-    addElement(supply, 'div', 'FRG_fuel_list', 'FRG_furnace_box');
-    let actions = addElement(supply, 'div', null, 'FRG_furnace_row');
+    let FRG_fuel_scroll_box = addElement(FRG_fuel_supply, 'div', 'FRG_fuel_scroll_box', 'overflow_y_div');
+    addElement(FRG_fuel_scroll_box, 'div', 'FRG_fuel_list', 'in_overflow_div');
+    let actions = addElement(FRG_fuel_supply, 'div', 'FRG_fuel_button_div');
     addElement_botton(actions, 'FRG_add_fuel', 'LP_button', '', '投入锻炉');
     let reserve = addElement_botton(actions, 'FRG_reserve', 'LP_button', '', '投入维持燃料');
     reserve.disabled = true;
     reserve.title = '维持燃料暂未开放';
 
-    let status = addElement(FRG_furnace_body, 'div', 'FRG_furnace_status');
-    let now = addElement(status, 'div', null, 'FRG_furnace_box');
+    let FRG_furnace_status_div = addElement(FRG_furnace_body_div, 'div', 'FRG_furnace_status_div');
+    let FRG_furnace_info_div = addElement(FRG_furnace_status_div, 'div', 'FRG_furnace_info_div');
+    let FRG_furnace_value_div = addElement(FRG_furnace_info_div, 'div', 'FRG_furnace_value_div');
+    let now = addElement(FRG_furnace_value_div, 'div', 'FRG_furnace_now_div', 'FRG_furnace_box');
     now.innerText = '当前';
-    addElement(status, 'div', 'FRG_furnace_value', 'FRG_furnace_box');
+    addElement(FRG_furnace_value_div, 'div', 'FRG_furnace_value', 'FRG_furnace_box');
     //维持燃料槽预留在炉内燃料右侧，后续由底部向上填充
-    let FRG_reserve_frame = addElement(status, 'div', 'FRG_reserve_frame', 'FRG_furnace_box');
+    let FRG_reserve_frame = addElement(FRG_furnace_info_div, 'div', 'FRG_reserve_frame', 'FRG_furnace_box');
     FRG_reserve_frame.title = reserve.title;
     addElement(FRG_reserve_frame, 'div', 'FRG_reserve_current');
-    let ember = addElement_botton(status, 'FRG_ember', 'LP_button', '', '获取余火（0）');
+    let ember = addElement_botton(FRG_furnace_status_div, 'FRG_ember', 'LP_button', '', '获取余火（0）');
     ember.disabled = true;
     ember.title = '余火暂未开放';
 
     //锻炉中部，锻造时的燃料选择逻辑
     let FRG_FD_middle_div = addElement(FRG_FD_value_div, 'div', 'FRG_FD_middle_div', null, '');
-    // let mode = addElement(FRG_FD_middle_div, 'div', 'FRG_fuel_mode', 'FRG_furnace_row');
-    let label = addElement(FRG_FD_middle_div, 'div', null, 'FRG_furnace_box');
+    let label = addElement(FRG_FD_middle_div, 'div', 'FRG_fuel_mode_title_div', 'FRG_furnace_box');
     label.innerText = '锻造时\n燃料选择机制';
     let minimum = addElement_botton(FRG_FD_middle_div, 'FRG_minimum', 'LP_button', '', '☑ 凑齐最低');
     minimum.disabled = true;
@@ -569,7 +571,7 @@ function make_FRG_FD_value_div(FRG_FD_value_div) {
     speed.max = 10;
     speed.value = 0;
     speed.setAttribute('aria-label', '锻炉燃料损耗速度');
-    let FRG_loss_tips = addElement(FRG_FD_down_div, 'div', 'FRG_loss_tips', 'FRG_furnace_row');
+    let FRG_loss_tips = addElement(FRG_FD_down_div, 'div', 'FRG_loss_tips');
     addElement(FRG_loss_tips, 'span', 'FRG_loss_stop').innerText = '永不消耗';
     addElement(FRG_loss_tips, 'span', 'FRG_loss_default').innerText = '默认';
     addElement(FRG_loss_tips, 'span', 'FRG_loss_fast').innerText = '10倍消耗';

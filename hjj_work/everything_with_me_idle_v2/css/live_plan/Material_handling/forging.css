@@ -1,5 +1,6 @@
 /* 锻造总界面 */
 #FRG_value_div {
+    min-width: 0;
     user-select: none;
     outline: 2px solid #797691;
 }
@@ -653,12 +654,7 @@
     grid-column: span 2;
     text-align: center;
 }
-/* 锻炉燃料详情，扣除分区间距后按 60:14:26 分配高度 */
-#FRG_FD_value_div {
-    display: flex;
-}
-
-/* 每个分区独立排列内部控件，内容过高时只在本区滚动 */
+/* 锻炉燃料详情 */
 #FRG_FD_up_div {
     display: flex;
     flex-direction: column;
@@ -667,35 +663,31 @@
     height: 65%;
     min-height: 0;
     gap: 2px;
-    overflow-y: auto;
-
     box-sizing: border-box;
 }
 #FRG_FD_middle_div {
     display: flex;
     flex-direction: row;
+    justify-content: center;
     align-items: center;
     width: 100%;
     height: 15%;
     min-height: 0;
     gap: 2px;
-    overflow-y: auto;
-
     box-sizing: border-box;
 }
 #FRG_FD_down_div {
     display: flex;
+    line-height: 1.1;
     flex-direction: column;
     align-items: center;
     min-height: 0;
     width: 100%;
     height: 20%;
     gap: 2px;
-    overflow-y: auto;
     padding: 2px;
     box-sizing: border-box;
 }
-/* #FRG_FD_botton */
 
 .FRG_furnace_box {
     display: flex;
@@ -710,37 +702,54 @@
     flex: 0 0 17%;
 }
 
-#FRG_furnace_body {
-    display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
+#FRG_furnace_body_div {
+    display: flex;
     width: 100%;
     flex: 1;
-    min-height: 8em;
+    min-height: 0;
     gap: 2px;
-    /* margin: 4px 0; */
 }
 
-#FRG_fuel_supply,
-#FRG_furnace_status {
-    display: grid;
-    grid-template-rows: 22% minmax(0, 1fr) minmax(0, 1fr);
+/* 燃料分类、滚动列表、投入按钮 */
+#FRG_fuel_supply {
+    display: flex;
+    flex-direction: column;
+    flex: 1.6;
     min-width: 0;
     gap: 2px;
 }
 
-.FRG_furnace_row {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
+#FRG_fuel_tab_div {
+    display: flex;
+    height: 20%;
+    flex-shrink: 0;
     gap: 2px;
 }
 
+#FRG_fuel_scroll_box {
+    flex: 1;
+    min-height: 0;
+    outline: 2px solid #797691;
+}
+
 #FRG_fuel_list {
+    display: flex;
     flex-direction: column;
-    justify-content: flex-start;
     gap: 2px;
-    overflow-y: auto;
+}
+
+.FRG_fuel_list_empty {
+    min-height: 100%;
+    justify-content: center;
+    text-align: center;
+}
+
+#FRG_fuel_button_div {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 2px;
 }
 
 .FRG_fuel_item {
@@ -773,14 +782,41 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* 维持燃料槽占据当前标题与炉内数值右侧，余火按钮横跨两列 */
-#FRG_furnace_status {
-    grid-template-columns: minmax(0, 1fr) 18%;
+/* 炉内燃料、维持燃料槽和余火 */
+#FRG_furnace_status_div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+}
+
+#FRG_furnace_info_div {
+    display: flex;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    gap: 2px;
+}
+
+#FRG_furnace_value_div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 2px;
+}
+
+#FRG_furnace_now_div {
+    height: 20%;
+}
+
+#FRG_furnace_value {
+    flex: 1;
 }
 
 #FRG_reserve_frame {
-    grid-column: 2;
-    grid-row: 1 / 3;
+    width: 18%;
     align-items: flex-end;
     background-color: #efefef;
 }
@@ -792,12 +828,18 @@
 }
 
 #FRG_ember {
-    grid-column: 1 / 3;
+    max-width: 100%;
+    flex-shrink: 0;
 }
 
-#FRG_fuel_mode {
-    width: 96%;
-    flex: 1;
+#FRG_fuel_mode_title_div {
+    min-width: 6em;
+    line-height: 1.15;
+    outline: none;
+}
+
+#FRG_keep {
+    margin-left: 0.75rem;
 }
 
 /* 下部的损耗速度标题、滑条及刻度提示 */
@@ -809,12 +851,20 @@
 #FRG_loss_speed,
 #FRG_loss_tips {
     width: 90%;
+    margin: 0;
 }
 
 #FRG_loss_tips {
+    display: flex;
+    justify-content: space-between;
     flex: 1;
     align-items: center;
     text-align: center;
+}
+
+#FRG_loss_stop,
+#FRG_loss_fast {
+    flex: 1;
 }
 
 #FRG_loss_stop {
@@ -832,6 +882,7 @@
 #FRG_minimum,
 #FRG_perfect {
     font-size: inherit;
+    line-height: 1.15;
     padding: 0;
     text-wrap: balance;
 }

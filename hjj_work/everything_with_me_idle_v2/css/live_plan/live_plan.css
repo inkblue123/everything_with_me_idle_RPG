@@ -87,10 +87,10 @@
     font-weight: 600;
 }
 
-/* 生活技能里统一格式的按钮 */
+/* 生活技能统一按钮，按 16px 字号下的 100 × 45px 等比缩放 */
 .LP_button {
-    width: 100px;
-    height: 45px;
+    width: 6.25rem;
+    height: 2.8125rem;
 }
 
 /* 生活技能中常用详情组件div */
