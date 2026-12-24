@@ -619,7 +619,6 @@
     text-align: center;
 }
 
-
 /* 详情下部div */
 #FRG_EN_Rdown_div {
     display: flex;
@@ -650,34 +649,53 @@
 }
 
 /* 当只有一个子元素时，让它占据两列并居中 */
-#FRG_EN_add_choice_value:has(:only-child)> :only-child {
+#FRG_EN_add_choice_value:has(:only-child) > :only-child {
     grid-column: span 2;
     text-align: center;
 }
 /* 锻炉燃料详情，扣除分区间距后按 60:14:26 分配高度 */
 #FRG_FD_value_div {
-    /* 子区内容不参与外层游戏网格的尺寸计算 */
-    contain: size;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 60fr) minmax(0, 14fr) minmax(0, 26fr);
-    align-items: stretch;
-    font-size: clamp(0.75rem, calc(0.92vw * var(--game-font-scale, 1)), 1rem);
+    display: flex;
 }
 
 /* 每个分区独立排列内部控件，内容过高时只在本区滚动 */
-#FRG_FD_up_div,
-#FRG_FD_middle_div,
+#FRG_FD_up_div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 65%;
+    min-height: 0;
+    gap: 2px;
+    overflow-y: auto;
+
+    box-sizing: border-box;
+}
+#FRG_FD_middle_div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    height: 15%;
+    min-height: 0;
+    gap: 2px;
+    overflow-y: auto;
+
+    box-sizing: border-box;
+}
 #FRG_FD_down_div {
     display: flex;
     flex-direction: column;
     align-items: center;
     min-height: 0;
+    width: 100%;
+    height: 20%;
     gap: 2px;
     overflow-y: auto;
     padding: 2px;
     box-sizing: border-box;
 }
+/* #FRG_FD_botton */
 
 .FRG_furnace_box {
     display: flex;
@@ -696,17 +714,17 @@
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
-    width: 96%;
+    width: 100%;
     flex: 1;
     min-height: 8em;
     gap: 2px;
-    margin: 4px 0;
+    /* margin: 4px 0; */
 }
 
 #FRG_fuel_supply,
 #FRG_furnace_status {
     display: grid;
-    grid-template-rows: 22% minmax(0, 1fr) 30%;
+    grid-template-rows: 22% minmax(0, 1fr) minmax(0, 1fr);
     min-width: 0;
     gap: 2px;
 }

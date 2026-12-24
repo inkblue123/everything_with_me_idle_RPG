@@ -529,8 +529,8 @@ function make_FRG_FD_value_div(FRG_FD_value_div) {
     addElement_radio(other_tab, 'FRG_other_tab', 'FRG_fuel_switch', 'other', '其他可燃物');
     addElement(supply, 'div', 'FRG_fuel_list', 'FRG_furnace_box');
     let actions = addElement(supply, 'div', null, 'FRG_furnace_row');
-    addElement_botton(actions, 'FRG_add_fuel', '', '', '投入锻炉');
-    let reserve = addElement_botton(actions, 'FRG_reserve', '', '', '投入维持燃料');
+    addElement_botton(actions, 'FRG_add_fuel', 'LP_button', '', '投入锻炉');
+    let reserve = addElement_botton(actions, 'FRG_reserve', 'LP_button', '', '投入维持燃料');
     reserve.disabled = true;
     reserve.title = '维持燃料暂未开放';
 
@@ -542,21 +542,21 @@ function make_FRG_FD_value_div(FRG_FD_value_div) {
     let FRG_reserve_frame = addElement(status, 'div', 'FRG_reserve_frame', 'FRG_furnace_box');
     FRG_reserve_frame.title = reserve.title;
     addElement(FRG_reserve_frame, 'div', 'FRG_reserve_current');
-    let ember = addElement_botton(status, 'FRG_ember', '', '', '获取余火（0）');
+    let ember = addElement_botton(status, 'FRG_ember', 'LP_button', '', '获取余火（0）');
     ember.disabled = true;
     ember.title = '余火暂未开放';
 
     //锻炉中部，锻造时的燃料选择逻辑
     let FRG_FD_middle_div = addElement(FRG_FD_value_div, 'div', 'FRG_FD_middle_div', null, '');
-    let mode = addElement(FRG_FD_middle_div, 'div', 'FRG_fuel_mode', 'FRG_furnace_row');
-    let label = addElement(mode, 'div', null, 'FRG_furnace_box');
-    label.innerText = '锻造时自动选料';
-    let minimum = addElement_botton(mode, 'FRG_minimum', '', '', '☑ 凑齐最低');
+    // let mode = addElement(FRG_FD_middle_div, 'div', 'FRG_fuel_mode', 'FRG_furnace_row');
+    let label = addElement(FRG_FD_middle_div, 'div', null, 'FRG_furnace_box');
+    label.innerText = '锻造时\n燃料选择机制';
+    let minimum = addElement_botton(FRG_FD_middle_div, 'FRG_minimum', 'LP_button', '', '☑ 凑齐最低');
     minimum.disabled = true;
-    let perfect = addElement_botton(mode, 'FRG_perfect', '', '', '☐ 凑齐完美');
+    let perfect = addElement_botton(FRG_FD_middle_div, 'FRG_perfect', 'LP_button', '', '☐ 凑齐完美');
     perfect.disabled = true;
     perfect.title = '完美锻造暂未开放';
-    let keep = addElement_botton(mode, 'FRG_keep', '', '', '启动维持燃料');
+    let keep = addElement_botton(FRG_FD_middle_div, 'FRG_keep', 'LP_button', '', '启动维持燃料');
     keep.disabled = true;
     keep.title = reserve.title;
 

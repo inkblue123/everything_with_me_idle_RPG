@@ -2,6 +2,7 @@
 hjj_work/test
 hjj_work/raw_src
 hjj_work/worklog
+hjj_work/output
 
 # 本地配置与缓存，不上传（匹配任意层级的同名目录）
 .vscode/
